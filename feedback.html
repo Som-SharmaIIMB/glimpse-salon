@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.fbTitle">Reviews | Glimpse Salon by Shailja, Jhansi</title>
+  <meta name="description" content="Share your experience at Glimpse Salon by Shailja, Jhansi. Your experience, your words.">
+  <meta name="theme-color" content="#F6EDE5">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("glimpse-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head><body class="page-feedback">
+
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html#top" class="wordmark" aria-label="Glimpse home" data-i18n-attr="aria-label:nav.home">GLIMPSE</a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+        <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="index.html#packages" data-i18n="nav.packages">Packages</a></li>
+        <li><a href="index.html#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="feedback.html" aria-current="page" data-i18n="nav.reviews">Reviews</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav__mobile-cta"><a href="index.html#book" class="btn btn--solid" data-book data-i18n="cta.book">Book Appointment</a></li>
+      </ul>
+
+      <div class="nav__tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.langLabel">
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <span class="lang-switch__sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-switch__btn" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+
+      <a href="index.html#book" class="btn btn--solid nav__cta" data-book data-msg-pos="below" data-i18n="cta.bookNow">Book Now</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="feedback-page">
+    <section class="fb-hero" aria-labelledby="fb-title">
+      <div class="container fb-hero__grid">
+        <div class="fb-hero__text">
+          <p class="eyebrow" data-i18n="fb.eyebrow">Reviews</p>
+          <h1 id="fb-title" class="display" data-i18n="fb.title">Your experience,<br><em>your words.</em></h1>
+          <p class="lead" data-i18n="fb.sub">Every visit has a story. We'd love to hear yours.</p>
+          <div class="fb-hero__actions">
+            <a href="#share" class="btn btn--solid" data-i18n="fb.shareCta">Share your experience</a>
+            <a href="#reviews" class="hero__link hero__link--dark" data-i18n="fb.readCta">How reviews appear</a>
+          </div>
+        </div>
+        <figure class="fb-hero__media media reveal"><img src="assets/images/gallery-3.jpg" data-remote="https://images.unsplash.com/photo-1647584404860-c6ab77fda29d?auto=format&fit=crop&crop=faces,edges&q=72&w=1400&h=900" width="1400" height="900" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <!-- A. Sample reviews -->
+    <section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="fb.revEyebrow">Guest reviews</p>
+          <h2 id="reviews-title" class="display" data-i18n="fb.revTitle">Real words,<br><em>coming soon.</em></h2>
+        </header>
+        <div class="reviews__status reveal">
+          <p class="reviews__status-text" data-i18n="fb.statusText">We're collecting our first guest reviews. Genuine reviews will be shown here only after guests share them and agree to them being published. Until then, the cards below simply show how a review will look.</p>
+          <p class="sample-note"><span class="sample-note__dot" aria-hidden="true"></span> <span data-i18n="fb.sampleNote">Sample layouts only. No names, ratings or comments on this page are from real customers.</span></p>
+        </div>
+        <div class="reviews__grid">
+          <article class="review review--layout reveal" style="--i:0" aria-label="Sample layout" data-i18n-attr="aria-label:fb.layoutBadge">
+            <div class="review__top">
+              <span class="review__mono" aria-hidden="true">?</span>
+              <div>
+                <p class="review__name" data-i18n="fb.layoutName">Guest name</p>
+                <p class="review__svc" data-i18n="svc.haircut.title">Haircut</p>
+              </div>
+              <span class="review__badge" data-i18n="fb.layoutBadge">Sample layout, not a real review</span>
+            </div>
+            <span class="stars-static stars-static--empty" aria-hidden="true"><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>
+            <p class="review__placeholder" data-i18n="fb.layout.haircut">A guest's words about their haircut will appear here, with their permission.</p>
+          </article>
+          <article class="review review--layout reveal" style="--i:1" aria-label="Sample layout" data-i18n-attr="aria-label:fb.layoutBadge">
+            <div class="review__top">
+              <span class="review__mono" aria-hidden="true">?</span>
+              <div>
+                <p class="review__name" data-i18n="fb.layoutName">Guest name</p>
+                <p class="review__svc" data-i18n="svc.colour.title">Hair Colour</p>
+              </div>
+              <span class="review__badge" data-i18n="fb.layoutBadge">Sample layout, not a real review</span>
+            </div>
+            <span class="stars-static stars-static--empty" aria-hidden="true"><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>
+            <p class="review__placeholder" data-i18n="fb.layout.colour">A guest's words about their hair colour will appear here, with their permission.</p>
+          </article>
+          <article class="review review--layout reveal" style="--i:2" aria-label="Sample layout" data-i18n-attr="aria-label:fb.layoutBadge">
+            <div class="review__top">
+              <span class="review__mono" aria-hidden="true">?</span>
+              <div>
+                <p class="review__name" data-i18n="fb.layoutName">Guest name</p>
+                <p class="review__svc" data-i18n="pkg.wedding.title">The Wedding Experience</p>
+              </div>
+              <span class="review__badge" data-i18n="fb.layoutBadge">Sample layout, not a real review</span>
+            </div>
+            <span class="stars-static stars-static--empty" aria-hidden="true"><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>
+            <p class="review__placeholder" data-i18n="fb.layout.wedding">A guest's words about their the wedding experience will appear here, with their permission.</p>
+          </article>
+          <a class="review review--cta reveal" href="#share">
+            <span class="review--cta__kicker" data-i18n="fb.ctaKicker">Visited us?</span>
+            <span class="review--cta__title" data-i18n="fb.ctaTitle">Be among the first to share your experience</span>
+            <span class="explore-card__go"><span data-i18n="fb.shareCta">Share your experience</span> <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Share your experience -->
+    <section class="share section" id="share" aria-labelledby="share-title">
+      <div class="container share__grid">
+        <div class="share__intro reveal">
+          <p class="eyebrow" data-i18n="fb.shareEyebrow">Share your experience</p>
+          <h2 id="share-title" class="display" data-i18n="fb.shareTitle">Tell us how<br><em>it felt.</em></h2>
+          <p data-i18n="fb.shareText">A few honest lines help us look after every guest a little better.</p>
+        </div>
+
+        <div class="share__panel reveal">
+          <form class="form" id="feedback-form" novalidate>
+            <div class="field">
+              <label for="fb-name"><span data-i18n="form.name">Your name</span> <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="fb-name" name="name" autocomplete="name" required aria-describedby="fb-name-error">
+              <p class="field__error" id="fb-name-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field rating" id="fb-rating" aria-describedby="fb-rating-value fb-rating-error">
+              <legend><span data-i18n="fb.rating">Your rating</span> <span class="req" aria-hidden="true">*</span></legend>
+              <div class="rating__stars">
+                  <label class="star" for="rate-1">
+                    <input type="radio" id="rate-1" name="rating" value="1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>
+                    <span class="visually-hidden" data-i18n="fb.star1">1 star</span>
+                  </label>
+                  <label class="star" for="rate-2">
+                    <input type="radio" id="rate-2" name="rating" value="2">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>
+                    <span class="visually-hidden" data-i18n="fb.star2">2 stars</span>
+                  </label>
+                  <label class="star" for="rate-3">
+                    <input type="radio" id="rate-3" name="rating" value="3">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>
+                    <span class="visually-hidden" data-i18n="fb.star3">3 stars</span>
+                  </label>
+                  <label class="star" for="rate-4">
+                    <input type="radio" id="rate-4" name="rating" value="4">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>
+                    <span class="visually-hidden" data-i18n="fb.star4">4 stars</span>
+                  </label>
+                  <label class="star" for="rate-5">
+                    <input type="radio" id="rate-5" name="rating" value="5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>
+                    <span class="visually-hidden" data-i18n="fb.star5">5 stars</span>
+                  </label>
+              </div>
+              <p class="rating__value" id="fb-rating-value" aria-live="polite"></p>
+              <p class="field__error" id="fb-rating-error" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="fb-service"><span data-i18n="fb.service">Service received</span> <span class="req" aria-hidden="true">*</span></label>
+              <div class="select-wrap">
+                <select id="fb-service" name="service" required aria-describedby="fb-service-error">
+                  <option value="" data-i18n="fb.choose">Choose a service</option>
+                  <option value="haircut" data-i18n="svc.haircut.title">Haircut</option>
+                  <option value="colour" data-i18n="svc.colour.title">Hair Colour</option>
+                  <option value="styling" data-i18n="svc.styling.title">Hair Styling</option>
+                  <option value="treatment" data-i18n="svc.treatment.title">Hair Treatment</option>
+                  <option value="signature" data-i18n="pkg.signature.title">The Signature Experience</option>
+                  <option value="revival" data-i18n="pkg.revival.title">The Hair Revival</option>
+                  <option value="wedding" data-i18n="pkg.wedding.title">The Wedding Experience</option>
+                  <option value="other" data-i18n="fb.svcOther">Something else</option>
+                </select>
+              </div>
+              <p class="field__error" id="fb-service-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="fb-text"><span data-i18n="fb.text">Your feedback</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="fb-text" name="feedback" rows="5" maxlength="800" required aria-describedby="fb-text-hint fb-text-error" placeholder="What did you enjoy? What could be even better?" data-i18n-attr="placeholder:fb.textPh"></textarea>
+              <p class="field__hint" id="fb-text-hint" data-i18n="fb.textHint">At least 10 characters.</p>
+              <p class="field__error" id="fb-text-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="fb-email"><span data-i18n="fb.email">Email address</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+              <input type="email" id="fb-email" name="email" autocomplete="email" inputmode="email" aria-describedby="fb-email-error">
+              <p class="field__error" id="fb-email-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn--solid btn--block" data-i18n="fb.submit">Submit Feedback</button>
+            <p class="form__fineprint" data-i18n="fb.fineprint">This website has no server yet, so feedback is shown back to you here and is not saved or published.</p>
+          </form>
+
+          <div class="thanks" id="fb-thanks" hidden tabindex="-1">
+            <p class="eyebrow" data-i18n="thanks.eyebrow">Thank you</p>
+            <h3 class="thanks__title" id="fb-thanks-title"></h3>
+            <p class="thanks__text" id="fb-thanks-text"></p>
+            <article class="review review--preview" id="fb-preview" aria-label="Your feedback preview"></article>
+            <p class="thanks__demo" data-i18n="fb.localNote"><strong>Please note:</strong> your feedback stays in this browser tab only. Saving and publishing reviews needs a website backend, which this version does not have yet.</p>
+            <div class="thanks__actions">
+              <button type="button" class="btn btn--ghost" id="fb-again" data-i18n="fb.again">Write another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Call to action -->
+    <section class="moment" aria-labelledby="moment-title">
+      <figure class="moment__media media"><img src="assets/images/hero-1.jpg" data-remote="https://images.unsplash.com/photo-1491234710240-3113bbcc62c9?auto=format&fit=crop&crop=faces,edges&q=72&w=2400&h=1400" width="2400" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="moment__overlay"></div>
+      <div class="container moment__content reveal">
+        <p class="eyebrow eyebrow--light" data-i18n="fb.momentEyebrow">Your turn</p>
+        <h2 id="moment-title" class="moment__title" data-i18n="fb.momentTitle">Ready for your own<br><em>Glimpse moment?</em></h2>
+        <a href="index.html#book" class="btn btn--light" data-book data-i18n="cta.book">Book Appointment</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CONTACT & FOOTER ============ -->
+  <footer class="footer" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+
+      <div class="footer__cta">
+        <div>
+          <p class="eyebrow" data-i18n="footer.eyebrow">Visit us in Jhansi</p>
+          <h2 id="contact-title" class="footer__title" data-i18n="footer.title">Ready for your<br><em>glimpse?</em></h2>
+        </div>
+        <div class="footer__actions">
+          <a href="index.html#book" class="btn btn--solid" data-book data-i18n="cta.book">Book Appointment</a>
+          <a href="#" class="btn btn--outline-light" data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor"/></svg> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
+        </div>
+      </div>
+
+      <div class="footer__grid">
+        <div class="contact-card">
+          <span class="contact-card__label" data-i18n="footer.address">Address</span>
+          <p data-contact="address">Elite Crossing, Jhokan Bagh<br>Jhansi, Uttar Pradesh</p>
+          <a class="contact-card__link" data-contact="maps" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.directions">Get directions</span> &rarr;</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card__label" data-i18n="footer.call">Call</span>
+          <p><a class="contact-card__big" data-contact="phone" href="#"></a></p>
+          <a class="contact-card__link" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.waUs">WhatsApp us</span> &rarr;</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card__label" data-i18n="footer.hours">Hours</span>
+          <p data-i18n="footer.hoursValue">By appointment</p>
+          <p class="contact-card__muted" data-i18n="footer.hoursNote">Call or WhatsApp us to choose a time.</p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card__label" data-i18n="footer.follow">Follow</span>
+          <a class="social" href="https://www.instagram.com/glimpsesalon_by_shailja/reels/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a>
+        </div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer" data-i18n-attr="aria-label:footer.navLabel">
+        <a href="index.html#about" data-i18n="nav.about">About</a>
+        <a href="index.html#services" data-i18n="nav.services">Services</a>
+        <a href="index.html#packages" data-i18n="nav.packages">Packages</a>
+        <a href="index.html#wedding" data-i18n="nav.weddings">Weddings</a>
+        <a href="index.html#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="blog.html" data-i18n="nav.blog">Blog</a>
+        <a href="feedback.html" data-i18n="nav.reviews">Reviews</a>
+        <a href="style-game.html" data-i18n="nav.game">Style Game</a>
+        <a href="index.html#book" data-i18n="nav.book">Book</a>
+      </nav>
+
+      <p class="footer__giant" aria-hidden="true">GLIMPSE</p>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Glimpse Salon by Shailja &middot; Jhansi</p>
+        <p data-i18n="footer.tagline">Hair studio in Jhansi &middot; Cuts, colour, styling, treatments and weddings</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING UI ============ -->
+  <div class="mobile-cta" id="mobile-cta">
+    <a href="index.html#book" class="btn btn--solid btn--block" data-book data-i18n="cta.book">Book Appointment</a>
+  </div>
+
+  <!-- Floating controls: background music + Easy Access -->
+  <div class="dock">
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" data-src="assets/audio/salon-ambience.mp3">
+      <span class="music-toggle__icon" aria-hidden="true">&#9835;</span>
+      <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-toggle__text">Play Music</span>
+    </button>
+    <button class="ea-toggle" id="ea-toggle" type="button" aria-expanded="false" aria-controls="ea-panel">
+      <span class="ea-toggle__icon" aria-hidden="true">Aa</span>
+      <span class="ea-toggle__text" data-i18n="ea.title">Easy Access</span>
+    </button>
+  </div>
+
+  <div class="ea-panel" id="ea-panel" role="dialog" aria-modal="false" aria-labelledby="ea-title" hidden>
+    <div class="ea-panel__head">
+      <h2 id="ea-title" data-i18n="ea.title">Easy Access</h2>
+      <button type="button" class="ea-close" id="ea-close" aria-label="Close Easy Access" data-i18n-attr="aria-label:ea.close"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="ea-options">
+      <label class="ea-switch"><span data-i18n="ea.largeText">Larger text</span><input type="checkbox" role="switch" data-ea="large-text"></label>
+      <label class="ea-switch"><span data-i18n="ea.contrast">Higher contrast</span><input type="checkbox" role="switch" data-ea="contrast"></label>
+      <label class="ea-switch"><span data-i18n="ea.largeButtons">Larger buttons</span><input type="checkbox" role="switch" data-ea="large-buttons"></label>
+    </div>
+    <div class="ea-help">
+      <h3 data-i18n="ea.howTo">How to book</h3>
+      <ol>
+        <li data-i18n="ea.step1">Press any <strong>Book Appointment</strong> button.</li>
+        <li data-i18n="ea.step2">Type your name and phone number.</li>
+        <li data-i18n="ea.step3">Pick a date and a time that suit you.</li>
+        <li data-i18n="ea.step4">Choose one package, or tick one or more services.</li>
+        <li data-i18n="ea.step5">Press <strong>Send Request</strong>, then <strong>Send on WhatsApp</strong>.</li>
+      </ol>
+    </div>
+    <button type="button" class="btn btn--ghost btn--small" id="ea-reset" data-i18n="ea.reset">Reset settings</button>
+  </div>
+
+  <!-- Rose-gold scissors cursor (desktop mouse only; JS switches it on) -->
+  <div class="scissors" id="scissors" aria-hidden="true">
+    <svg viewBox="0 0 40 40" width="32" height="32">
+      <defs>
+        <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E8B9A6"/>
+          <stop offset=".5" stop-color="#B76E79"/>
+          <stop offset="1" stop-color="#D4A08A"/>
+        </linearGradient>
+      </defs>
+      <g class="blade blade--top">
+        <circle cx="9" cy="11" r="5" fill="none" stroke="url(#roseGold)" stroke-width="1.8"/>
+        <path d="M13 13 L35 24.5" stroke="url(#roseGold)" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
+      <g class="blade blade--bottom">
+        <circle cx="9" cy="29" r="5" fill="none" stroke="url(#roseGold)" stroke-width="1.8"/>
+        <path d="M13 27 L35 15.5" stroke="url(#roseGold)" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
+      <circle cx="26.4" cy="20" r="1.5" fill="#B76E79"/>
+    </svg>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Illustrative fallback artwork shown behind every photo slot. Flowing strands suggest hair. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1E4D6"/>
+      <stop offset="1" stop-color="#D9C5A3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <g fill="none" stroke="#C49A83" stroke-linecap="round" opacity=".75">
+    <path d="M120 -20 C 260 180, 80 360, 260 560 S 420 900, 300 1040" stroke-width="2"/>
+    <path d="M170 -20 C 310 190, 130 370, 310 570 S 470 910, 350 1040" stroke-width="1.4"/>
+    <path d="M220 -20 C 360 200, 180 380, 360 580 S 520 920, 400 1040" stroke-width="1"/>
+    <path d="M270 -20 C 410 210, 230 390, 410 590 S 570 930, 450 1040" stroke-width="1.6"/>
+    <path d="M320 -20 C 460 220, 280 400, 460 600 S 620 940, 500 1040" stroke-width=".8"/>
+    <path d="M370 -20 C 510 230, 330 410, 510 610 S 670 950, 550 1040" stroke-width="1.2"/>
+    <path d="M420 -20 C 560 240, 380 420, 560 620 S 720 960, 600 1040" stroke-width=".7"/>
+  </g>
+  <text x="400" y="955" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="10" fill="#8E4B55" opacity=".55">GLIMPSE</text>
+</svg>
