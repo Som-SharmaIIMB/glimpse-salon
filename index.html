@@ -3,310 +3,588 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">Glimpse Salon by Shailja | The Art of Hair, Jhansi</title>
-  <meta name="description" content="Glimpse Salon by Shailja, Jhansi: haircuts, hair colour, styling, hair treatments and bridal and groom styling. Signature packages from ₹999. Book your appointment online.">
-  <meta name="theme-color" content="#F6EDE5">
+  <title data-i18n="meta.title">Glimpse Salon by Shailja | Hair, Beauty &amp; Grooming in Jhansi</title>
+  <meta name="description" content="Glimpse Salon by Shailja, Jhansi: haircut and styling, keratin, hair spa, HD bridal, celebrity and reception makeup, facials, clean up, threading, waxing, manicure and pedicure. Book on WhatsApp.">
+  <meta name="theme-color" content="#FFFDF9">
+  <link rel="canonical" href="https://som-sharmaiimb.github.io/glimpse-salon/">
+  <meta property="og:title" content="Glimpse Salon by Shailja | Hair, Beauty &amp; Grooming in Jhansi">
+  <meta property="og:description" content="Haircuts, keratin, hair spa, bridal and party makeup, facials, threading, waxing, manicure and pedicure in Jhansi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://som-sharmaiimb.github.io/glimpse-salon/">
+  <meta property="og:image" content="https://som-sharmaiimb.github.io/glimpse-salon/assets/images/hero-2-mobile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/images/hero-2-mobile.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "Glimpse Salon by Shailja",
+  "url": "https://som-sharmaiimb.github.io/glimpse-salon/",
+  "image": "https://som-sharmaiimb.github.io/glimpse-salon/assets/images/about.jpg",
+  "telephone": "+91 76518 81422",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Elite Crossing, Jhokan Bagh",
+    "addressLocality": "Jhansi",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://www.instagram.com/glimpsesalon_by_shailja/"
+  ]
+}
+  </script>
   <script>
     (function () {
+      var d = document.documentElement;
       try {
         var t = localStorage.getItem("glimpse-theme");
         if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        d.setAttribute("data-theme", t);
+        var ea = JSON.parse(localStorage.getItem("glimpse-easy-access") || "null");
+        if (ea && !Array.isArray(ea)) {
+          if (ea.font) d.setAttribute("data-font", ea.font);
+          (ea.flags || []).forEach(function (f) { d.classList.add("ea-" + f); });
+        }
+      } catch (e) { d.setAttribute("data-theme", "light"); }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 </head><body class="page-home">
 
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
 
   <!-- ============ NAVIGATION ============ -->
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
-      <a href="index.html#top" class="wordmark" aria-label="Glimpse home" data-i18n-attr="aria-label:nav.home">GLIMPSE</a>
+      <a href="index.html#top" class="logo" aria-label="Glimpse Salon by Shailja, home" data-i18n-attr="aria-label:nav.home">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="var(--logo-bg)"/><path d="M12 27c0-9 6-15 17-16-1 11-7 17-16 17" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28l9-9" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="29.5" cy="10.5" r="2.4" fill="#F5D66D"/></svg>
+        <span class="logo__text"><span class="logo__name">Glimpse Salon</span><span class="logo__by">by Shailja</span></span>
+      </a>
 
-      <ul class="nav__links" id="nav-links">
-        <li><a href="#about" data-i18n="nav.about">About</a></li>
-        <li><a href="#services" data-i18n="nav.services">Services</a></li>
-        <li><a href="#packages" data-i18n="nav.packages">Packages</a></li>
-        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-        <li><a href="feedback.html" data-i18n="nav.reviews">Reviews</a></li>
-        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        <li class="nav__mobile-cta"><a href="#book" class="btn btn--solid" data-book data-i18n="cta.book">Book Appointment</a></li>
-      </ul>
+      <div class="nav__drawer" id="nav-links">
+        <ul class="nav__links">
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#packages" data-i18n="nav.packages">Packages</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="feedback.html" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="#visit" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <div class="nav__drawer-foot">
+          <a href="#book" class="btn btn--solid btn--block" data-book data-i18n="cta.book">Book Appointment</a>
+          <a class="nav__drawer-phone" data-contact="phone" href="#"></a>
+        </div>
+      </div>
 
       <div class="nav__tools">
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.langLabel">
           <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <span class="lang-switch__sep" aria-hidden="true">|</span>
-          <button type="button" class="lang-switch__btn" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+          <button type="button" class="lang-switch__btn" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
         </div>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
 
-      <a href="#book" class="btn btn--solid nav__cta" data-book data-msg-pos="below" data-i18n="cta.bookNow">Book Now</a>
+      <a href="#book" class="btn btn--solid btn--small nav__cta" data-book data-magnetic data-msg-pos="below" data-i18n="cta.bookNow">Book Now</a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </nav>
   </header>
+  <div class="nav__scrim" id="nav-scrim" hidden></div>
 
   <main id="main">
 
-    <!-- ============ HERO: three photographs, hover zones on desktop ============ -->
-    <section class="hero" id="hero" aria-labelledby="hero-title" aria-roledescription="carousel" data-i18n-attr="aria-roledescription:hero.roledesc">
-      <div class="hero__slides">
-        <picture class="hero__slide is-active" data-slide="0">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-1-mobile.jpg" data-remote="https://images.unsplash.com/photo-1491234710240-3113bbcc62c9?auto=format&fit=crop&crop=faces,edges&q=72&w=1000&h=1500">
-          <img src="assets/images/hero-1.jpg" data-remote="https://images.unsplash.com/photo-1491234710240-3113bbcc62c9?auto=format&fit=crop&crop=faces,edges&q=72&w=2400&h=1400" width="2400" height="1400" alt="Woman with glossy brunette hair, holding it softly at the nape" data-i18n-attr="alt:hero.alt1">
-        </picture>
-        <picture class="hero__slide" data-slide="1" aria-hidden="true">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-2-mobile.jpg" data-remote="https://images.unsplash.com/photo-1704311167385-e42095130238?auto=format&fit=crop&crop=faces,edges&q=72&w=1000&h=1500">
-          <img src="assets/images/hero-2.jpg" data-remote="https://images.unsplash.com/photo-1704311167385-e42095130238?auto=format&fit=crop&crop=faces,edges&q=72&w=2400&h=1400" width="2400" height="1400" alt="Woman with long blonde hair moving in the breeze" data-i18n-attr="alt:hero.alt2">
-        </picture>
-        <picture class="hero__slide" data-slide="2" aria-hidden="true">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-3-mobile.jpg" data-remote="https://images.unsplash.com/photo-1769103638683-6391a4490ec6?auto=format&fit=crop&crop=faces,edges&q=72&w=1000&h=1500">
-          <img src="assets/images/hero-3.jpg" data-remote="https://images.unsplash.com/photo-1769103638683-6391a4490ec6?auto=format&fit=crop&crop=faces,edges&q=72&w=2400&h=1400" width="2400" height="1400" alt="Indian bride in traditional attire with flowers in her hair and a jewelled tiara" data-i18n-attr="alt:hero.alt3">
-        </picture>
-      </div>
-      <div class="hero__overlay"></div>
-      <div class="hero__zones" aria-hidden="true"><span></span><span></span><span></span></div>
-
-      <div class="hero__content container">
-        <p class="eyebrow eyebrow--light"><span>Glimpse Salon by Shailja &middot; <span data-i18n="hero.city">Jhansi</span></span></p>
-        <h1 id="hero-title" class="hero__title" data-i18n="hero.title">The Art<br>of Hair.</h1>
-        <p class="hero__sub" data-i18n="hero.sub">Beauty begins with self-expression.</p>
-        <div class="hero__actions">
-          <a href="#book" class="btn btn--solid" data-book data-i18n="cta.bookYour">Book Your Appointment</a>
-          <a href="#services" class="hero__link" data-i18n="hero.explore">Explore services</a>
-        </div>
-        <div class="hero__dots" role="group" aria-label="Choose a hero photograph" data-i18n-attr="aria-label:hero.dotsLabel">
-          <button type="button" class="hero__dot is-active" data-go="0" aria-pressed="true"><span class="hero__dot-bar"></span><span class="hero__dot-label" data-i18n="hero.look1">Brunette</span></button>
-          <button type="button" class="hero__dot" data-go="1" aria-pressed="false"><span class="hero__dot-bar"></span><span class="hero__dot-label" data-i18n="hero.look2">Blonde</span></button>
-          <button type="button" class="hero__dot" data-go="2" aria-pressed="false"><span class="hero__dot-bar"></span><span class="hero__dot-label" data-i18n="hero.look3">Bridal</span></button>
-        </div>
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--mint" data-parallax="-0.06"></span>
+        <span class="blob blob--yellow" data-parallax="0.08"></span>
+        <span class="blob blob--coral" data-parallax="0.12"></span>
+        <span class="ring ring--1"></span>
+        <span class="ring ring--2"></span>
       </div>
 
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Hair &bull; Beauty &bull; Grooming</span></p>
+          <h1 id="hero-title" class="hero__title" data-split data-i18n="hero.title">Your <span class="accent">Fresh Look</span> Starts Here.</h1>
+          <p class="hero__brand"><span>Glimpse Salon by Shailja</span> &middot; <span data-i18n="hero.city">Jhansi</span></p>
+          <p class="hero__sub" data-i18n="hero.sub">Hair, beauty and grooming services to help you look fresh, feel confident and be yourself.</p>
+          <div class="hero__actions">
+            <a href="#book" class="btn btn--solid btn--lg" data-book data-magnetic data-i18n="cta.book">Book Appointment</a>
+            <a href="#services" class="btn btn--outline btn--lg" data-magnetic><span data-i18n="hero.explore">Explore Services</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <ul class="hero__chips">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.chip1">Expert Stylists</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.chip2">Hygienic &amp; Safe</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14.5c2.4 0 4 1.6 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.chip3">Unisex Salon</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <svg class="leaf-deco hero__leaf hero__leaf--a" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 155C58 110 60 60 64 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M61 120c-22-4-38-20-40-40 22 2 37 18 40 40zM62 92c20-6 33-22 34-42-20 4-33 20-34 42zM62 62c-17-6-27-20-27-36 17 4 27 18 27 36zM63 38c14-6 22-17 22-30-14 4-22 15-22 30z" fill="currentColor" opacity=".9"/></svg>
+          <svg class="leaf-deco hero__leaf hero__leaf--b" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 155C58 110 60 60 64 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M61 120c-22-4-38-20-40-40 22 2 37 18 40 40zM62 92c20-6 33-22 34-42-20 4-33 20-34 42zM62 62c-17-6-27-20-27-36 17 4 27 18 27 36zM63 38c14-6 22-17 22-30-14 4-22 15-22 30z" fill="currentColor" opacity=".9"/></svg>
+          <div class="hero__frame" id="hero-frame" data-parallax="-0.05">
+          <div class="hero__slide is-active" data-slide="0"><img src="assets/images/hero-2-mobile.jpg" data-remote="https://images.unsplash.com/photo-1704311167385-e42095130238?auto=format&fit=crop&crop=faces,edges&q=72&w=1000&h=1500" width="1000" height="1500" alt="Woman with long blonde hair flowing in the breeze" fetchpriority="high" data-i18n-attr="alt:hero.alt1"></div>
+          <div class="hero__slide" data-slide="1" aria-hidden="true"><img src="assets/images/hero-1-mobile.jpg" data-remote="https://images.unsplash.com/photo-1491234710240-3113bbcc62c9?auto=format&fit=crop&crop=faces,edges&q=72&w=1000&h=1500" width="1000" height="1500" alt="Woman running her hands through her hair outdoors, with greenery behind her" loading="lazy" decoding="async" data-i18n-attr="alt:hero.alt2"></div>
+          <div class="hero__slide" data-slide="2" aria-hidden="true"><img src="assets/images/hero-3-mobile.jpg" data-remote="https://images.unsplash.com/photo-1769103638683-6391a4490ec6?auto=format&fit=crop&crop=faces,edges&q=72&w=1000&h=1500" width="1000" height="1500" alt="Indian bride in a red and white sari with a jewelled crown, surrounded by greenery" loading="lazy" decoding="async" data-i18n-attr="alt:hero.alt3"></div>
+          </div>
+          <div class="hero__badge hero__badge--a" data-parallax="0.1"><span class="hero__badge-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="hero.badgeA">Haircut &amp; Styling</span></div>
+          <div class="hero__badge hero__badge--b" data-parallax="-0.08"><span class="hero__badge-icon hero__badge-icon--coral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="hero.badgeB">Bridal Makeup</span></div>
+          <div class="spin-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="circlePath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+              <text><textPath href="#circlePath">BOOK &#8226; RELAX &#8226; GLOW &#8226; REPEAT &#8226; </textPath></text></svg>
+            <span class="spin-badge__core"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="hero__dots" role="group" aria-label="Choose a hero photograph" data-i18n-attr="aria-label:hero.dotsLabel">
+            <button type="button" class="hero__dot is-active" data-go="0" aria-pressed="true" aria-label="Photo 1" data-i18n-attr="aria-label:hero.photo1"></button>
+            <button type="button" class="hero__dot" data-go="1" aria-pressed="false" aria-label="Photo 2" data-i18n-attr="aria-label:hero.photo2"></button>
+            <button type="button" class="hero__dot" data-go="2" aria-pressed="false" aria-label="Photo 3" data-i18n-attr="aria-label:hero.photo3"></button>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#services"><span class="scroll-cue__mouse" aria-hidden="true"><i></i></span><span data-i18n="hero.scroll">Scroll to explore</span></a>
     </section>
 
-    <!-- ============ INTRODUCTION ============ -->
-    <section class="intro section" id="about" aria-labelledby="intro-title">
-      <div class="container intro__grid">
-        <div class="intro__text reveal">
-          <p class="eyebrow" data-i18n="about.eyebrow">About</p>
-          <h2 id="intro-title" class="display" data-i18n="about.title">Beauty is<br><em>personal.</em></h2>
-          <p class="lead" data-i18n="about.lead">Every face, every texture and every mood asks for something a little different. Good hair work starts with listening.</p>
-          <p data-i18n="about.body">Glimpse Salon by Shailja is a calm, unhurried hair studio in Jhansi where hair is treated as personal expression, not a quick fix. Come in with an idea, a photo or simply a feeling, and leave looking like the most confident version of you.</p>
-          <a href="#services" class="link-arrow"><span data-i18n="about.link">Explore our services</span> <span aria-hidden="true">&rarr;</span></a>
-        </div>
-        <div class="intro__visual reveal">
-          <figure class="intro__media media"><img src="assets/images/about.jpg" data-remote="https://images.unsplash.com/photo-1633681926035-ec1ac984418a?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" width="1100" height="1375" alt="Calm, light-filled salon interior with styling chairs and a large window" loading="lazy" decoding="async"></figure>
-          <span class="intro__stamp" aria-hidden="true" data-i18n="about.stamp">Jhansi &middot; Hair Studio</span>
-        </div>
+    <!-- Section transition: a tilted ticker band -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span data-i18n="ticker.text">Haircut &amp; Styling ✦ Hair Keratin ✦ HD Bridal Makeup ✦ Hair Spa ✦ Facials ✦ Threading ✦ Manicure ✦ Pedicure ✦ </span>
+        <span data-i18n="ticker.text">Haircut &amp; Styling ✦ Hair Keratin ✦ HD Bridal Makeup ✦ Hair Spa ✦ Facials ✦ Threading ✦ Manicure ✦ Pedicure ✦ </span>
       </div>
-    </section>
+    </div>
 
-    <!-- ============ SPECIAL OFFER ============ -->
-    <section class="offer" aria-labelledby="offer-title">
-      <div class="offer__grid">
-        <figure class="offer__media media"><img src="assets/images/offer.jpg" data-remote="https://images.unsplash.com/photo-1605980625982-b128a7e7fde2?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" width="1100" height="1375" alt="Soft, glossy brown hair tied with a white silk ribbon" loading="lazy" decoding="async"></figure>
-        <div class="offer__content reveal">
-          <span class="offer__badge" data-i18n="offer.badge">Seasonal special</span>
-          <h2 id="offer-title" class="offer__title" data-i18n="offer.title">A little extra love<br>for your hair.</h2>
-          <p class="offer__text" data-i18n="offer.text">Treat your hair to something special this season. Ask us in the salon or on WhatsApp about this season's offer.</p>
-          <a href="#book" class="btn btn--light" data-book data-i18n="cta.request">Request an Appointment</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
+    <!-- ============ 2. SERVICES ============ -->
     <section class="services section" id="services" aria-labelledby="services-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="svc.eyebrow">Services</p>
-          <h2 id="services-title" class="display" data-i18n="svc.title">Crafted for<br><em>every chapter.</em></h2>
-          <p class="section-head__note" data-i18n="svc.note">Cuts, colour, styling and care, all under one roof.</p>
+        <header class="section-head section-head--split">
+          <div class="reveal">
+            <p class="eyebrow" data-i18n="svc.eyebrow">What we offer</p>
+            <h2 id="services-title" class="display" data-split data-i18n="svc.title">Find Your <span class="accent">Style.</span></h2>
+          </div>
+          <p class="section-head__note reveal" data-i18n="svc.note">Twelve services for hair, makeup, skin and nails. Prices depend on hair length and the look you want, so we share them on WhatsApp or at the salon.</p>
         </header>
 
-        <div class="services__grid">
-          <article class="service service--a reveal">
-            <figure class="media"><img src="assets/images/service-haircut.jpg" data-remote="https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?auto=format&fit=crop&crop=faces,edges&q=72&w=1600&h=1100" width="1600" height="1100" alt="Stylist cutting a woman's hair in front of a salon mirror" loading="lazy" decoding="async"></figure>
-            <div class="service__body">
-              <h3 data-i18n="svc.haircut.title">Haircuts</h3>
-              <p data-i18n="svc.haircut.desc">Shapes that suit your face, your texture and the way you actually live.</p>
+        <div class="filters reveal" role="group" aria-label="Filter services" data-i18n-attr="aria-label:svc.filterLabel">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true" data-i18n="svc.f.all">All</button>
+          <button type="button" class="filter" data-filter="hair" aria-pressed="false" data-i18n="svc.f.hair">Hair</button>
+          <button type="button" class="filter" data-filter="makeup" aria-pressed="false" data-i18n="svc.f.makeup">Makeup</button>
+          <button type="button" class="filter" data-filter="skin" aria-pressed="false" data-i18n="svc.f.skin">Skin</button>
+          <button type="button" class="filter" data-filter="nails" aria-pressed="false" data-i18n="svc.f.nails">Nails</button>
+          <button type="button" class="filter" data-filter="grooming" aria-pressed="false" data-i18n="svc.f.grooming">Threading &amp; Waxing</button>
+        </div>
+        <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
+
+        <div class="svc-grid" id="svc-grid">
+          <article class="svc svc--green svc--feature reveal" data-cat="hair" style="--d:0">
+            <figure class="svc__media media"><img src="assets/images/service-haircut.jpg" data-remote="https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?auto=format&fit=crop&crop=faces,edges&q=72&w=1600&h=1100" width="1600" height="1100" alt="Barber cutting a man's hair in a barber shop" loading="lazy" decoding="async" data-i18n-attr="alt:svc.cut.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="svc__flag" data-i18n="svc.flag">Signature service</p>
+              <h3 class="svc__title" data-i18n="svc.cut.title">Haircut &amp; Styling</h3>
+              <p class="svc__desc" data-i18n="svc.cut.desc">Cuts, trims and blow-dries shaped around your face, texture and everyday routine.</p>
+              <ul class="svc__tags"><li data-i18n="svc.cut.t1">Women's cuts</li><li data-i18n="svc.cut.t2">Men's cuts</li><li data-i18n="svc.cut.t3">Kids' trims</li><li data-i18n="svc.cut.t4">Blow-dry</li></ul>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="cut"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.cut.title">Haircut &amp; Styling</span></a>
+              </div>
             </div>
           </article>
-          <article class="service service--b reveal">
-            <figure class="media"><img src="assets/images/service-colour.jpg" data-remote="https://images.unsplash.com/photo-1573516193421-e587039fb189?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Rich, dimensional copper-red hair" loading="lazy" decoding="async"></figure>
-            <div class="service__body">
-              <h3 data-i18n="svc.colour.title">Hair Colour</h3>
-              <p data-i18n="svc.colour.desc">From soft, natural tones to rich dimension and a considered change of mood.</p>
+          <article class="svc svc--coral reveal" data-cat="hair" style="--d:1">
+            <figure class="svc__media media"><img src="assets/images/service-treatment.jpg" data-remote="https://images.unsplash.com/photo-1667996112645-f373a643cae9?auto=format&fit=crop&crop=faces,edges&q=72&w=1500&h=1200" width="1500" height="1200" alt="Woman with long, smooth, shiny hair" loading="lazy" decoding="async" data-i18n-attr="alt:svc.keratin.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.5a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.keratin.title">Hair Keratin</h3>
+              <p class="svc__desc" data-i18n="svc.keratin.desc">A smoothing treatment for softer, frizz-free hair that is easier to manage.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="keratin"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.keratin.title">Hair Keratin</span></a>
+              </div>
             </div>
           </article>
-          <article class="service service--c reveal">
-            <figure class="media"><img src="assets/images/service-styling.jpg" data-remote="https://images.unsplash.com/photo-1753951494095-a9570d65dfe1?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Woman posing with an elegant updo" loading="lazy" decoding="async"></figure>
-            <div class="service__body">
-              <h3 data-i18n="svc.styling.title">Hair Styling</h3>
-              <p data-i18n="svc.styling.desc">Occasion updos, soft waves and polished finishes for the days that matter.</p>
+          <article class="svc svc--yellow reveal" data-cat="hair" style="--d:2">
+            <figure class="svc__media media"><img src="assets/images/gallery-7.jpg" data-remote="https://images.unsplash.com/photo-1614246036779-bd8641086255?auto=format&fit=crop&crop=faces,edges&q=72&w=1400&h=900" width="1400" height="900" alt="Woman with long hair falling across her face in soft light" loading="lazy" decoding="async" data-i18n-attr="alt:svc.spa.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.spa.title">Hair Spa</h3>
+              <p class="svc__desc" data-i18n="svc.spa.desc">A slow, nourishing ritual that brings softness and shine back to tired hair.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="spa"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.spa.title">Hair Spa</span></a>
+              </div>
             </div>
           </article>
-          <article class="service service--d reveal">
-            <figure class="media"><img src="assets/images/service-treatment.jpg" data-remote="https://images.unsplash.com/photo-1667996112645-f373a643cae9?auto=format&fit=crop&crop=faces,edges&q=72&w=1500&h=1200" width="1500" height="1200" alt="Long, healthy, shiny hair" loading="lazy" decoding="async"></figure>
-            <div class="service__body">
-              <h3 data-i18n="svc.treatment.title">Hair Treatments</h3>
-              <p data-i18n="svc.treatment.desc">Care rituals focused on softness, shine and healthier-feeling hair.</p>
+          <article class="svc svc--teal reveal" data-cat="makeup" style="--d:3">
+            <figure class="svc__media media"><img src="assets/images/wedding-bride.jpg" data-remote="https://images.unsplash.com/photo-1654764746225-e63f5e90facd?auto=format&fit=crop&crop=faces,edges&q=72&w=800&h=1000" width="800" height="1000" alt="Indian bride in a red bridal lehenga" loading="lazy" decoding="async" data-i18n-attr="alt:svc.bridal.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.bridal.title">HD Bridal Makeup</h3>
+              <p class="svc__desc" data-i18n="svc.bridal.desc">Camera-ready bridal makeup made to last from the first ritual to the last photo.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="bridal"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.bridal.title">HD Bridal Makeup</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--green reveal" data-cat="makeup" style="--d:0">
+            <figure class="svc__media media"><img src="assets/images/gallery-4.jpg" data-remote="https://images.unsplash.com/photo-1599407365109-d62ea7d81a42?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Woman with long black wavy hair and red lipstick, in profile" loading="lazy" decoding="async" data-i18n-attr="alt:svc.celebrity.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4l6 6-7.5 7.5a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 15.5 3 21l5.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.celebrity.title">Celebrity Makeup</h3>
+              <p class="svc__desc" data-i18n="svc.celebrity.desc">A bold, polished look for parties, shoots and big nights out.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="celebrity"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.celebrity.title">Celebrity Makeup</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--coral reveal" data-cat="makeup" style="--d:1">
+            <figure class="svc__media media"><img src="assets/images/gallery-1.jpg" data-remote="https://images.unsplash.com/photo-1632681255696-f1b3d8c6d190?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1350" width="900" height="1350" alt="Woman in a white dress holding a bouquet in a doorway" loading="lazy" decoding="async" data-i18n-attr="alt:svc.reception.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.reception.title">Reception Makeup</h3>
+              <p class="svc__desc" data-i18n="svc.reception.desc">Elegant evening makeup that glows softly under reception lights.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="reception"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.reception.title">Reception Makeup</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--yellow reveal" data-cat="skin" style="--d:2">
+            <figure class="svc__media media"><img src="https://images.unsplash.com/photo-1761718209835-c8586b7dcac0?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" data-remote="https://images.unsplash.com/photo-1761718209835-c8586b7dcac0?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Brush applying a white cream mask during a facial" loading="lazy" decoding="async" data-i18n-attr="alt:svc.facial.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.facial.title">Facials &amp; Skin Care</h3>
+              <p class="svc__desc" data-i18n="svc.facial.desc">Facials chosen for your skin type, for a fresh, healthy-looking glow.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="facial"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.facial.title">Facials &amp; Skin Care</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--teal reveal" data-cat="skin" style="--d:3">
+            <figure class="svc__media media"><img src="https://images.unsplash.com/photo-1761718209708-9ab9ba1c7252?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" data-remote="https://images.unsplash.com/photo-1761718209708-9ab9ba1c7252?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Face covered in cleansing foam during a clean-up" loading="lazy" decoding="async" data-i18n-attr="alt:svc.cleanup.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.5a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.cleanup.title">Clean Up</h3>
+              <p class="svc__desc" data-i18n="svc.cleanup.desc">A quick, deep cleanse to refresh dull and tired-looking skin.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="cleanup"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.cleanup.title">Clean Up</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--green reveal" data-cat="grooming" style="--d:0">
+            <figure class="svc__media media"><img src="https://images.unsplash.com/photo-1790244342917-b08f24662dde?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" data-remote="https://images.unsplash.com/photo-1790244342917-b08f24662dde?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Eyebrow threading for a woman lying on a salon bed" loading="lazy" decoding="async" data-i18n-attr="alt:svc.threading.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8c4-3 12-3 16 0M4 16c4 3 12 3 16 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.threading.title">Threading</h3>
+              <p class="svc__desc" data-i18n="svc.threading.desc">Neat, defined brows and facial threading with a precise finish.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="threading"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.threading.title">Threading</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--coral reveal" data-cat="grooming" style="--d:1">
+            <figure class="svc__media media"><img src="https://images.unsplash.com/photo-1696192410531-dc179772a0e8?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" data-remote="https://images.unsplash.com/photo-1696192410531-dc179772a0e8?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Jar of sugar wax with a spoon" loading="lazy" decoding="async" data-i18n-attr="alt:svc.waxing.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.waxing.title">Waxing</h3>
+              <p class="svc__desc" data-i18n="svc.waxing.desc">Smooth, gentle waxing for arms, legs and more.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="waxing"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.waxing.title">Waxing</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--yellow reveal" data-cat="nails" style="--d:2">
+            <figure class="svc__media media"><img src="assets/images/gallery-5.jpg" data-remote="https://images.unsplash.com/photo-1678715244175-545143635a79?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Manicured hands with nude and white nail polish" loading="lazy" decoding="async" data-i18n-attr="alt:svc.manicure.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v7c0 4.4-2.7 8-7 8-3 0-4.5-1.6-6-4l-2-3.5a1.5 1.5 0 0 1 2.6-1.5L8 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.manicure.title">Manicure</h3>
+              <p class="svc__desc" data-i18n="svc.manicure.desc">Shaped, cleaned and polished nails with relaxing hand care.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="manicure"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.manicure.title">Manicure</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="svc svc--teal reveal" data-cat="nails" style="--d:3">
+            <figure class="svc__media media"><img src="https://images.unsplash.com/photo-1664643411326-6c589531be3c?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" data-remote="https://images.unsplash.com/photo-1664643411326-6c589531be3c?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Feet with freshly painted toenails" loading="lazy" decoding="async" data-i18n-attr="alt:svc.pedicure.alt"></figure>
+            <div class="svc__body">
+              <span class="svc__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21c-2.5 0-3.5-2-3-4.5L6.5 9C7 6.5 8.5 5 10.5 5S14 7 13.5 10l-1 5c-.5 3.5-2 6-4.5 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="5" r="1.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="8" r="1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="11.5" r="1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              
+              <h3 class="svc__title" data-i18n="svc.pedicure.title">Pedicure</h3>
+              <p class="svc__desc" data-i18n="svc.pedicure.desc">Soak, scrub and polish for soft, cared-for feet.</p>
+              <div class="svc__foot">
+                <span class="svc__price" data-i18n="svc.price">Contact for Pricing</span>
+                <a href="#book" class="svc__book" data-service="pedicure"><span data-i18n="svc.book">Book</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="svc.pedicure.title">Pedicure</span></a>
+              </div>
             </div>
           </article>
         </div>
-
-        <p class="section-cta reveal"><a href="#book" class="link-arrow"><span data-i18n="svc.cta">Book a service</span> <span aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 
-    <!-- ============ SIGNATURE PACKAGES ============ -->
+    <!-- ============ 3. WHY CHOOSE GLIMPSE ============ -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title" class="visually-hidden" data-i18n="why.title">Why choose Glimpse</h2>
+        <ul class="why__grid">
+          <li class="why__item reveal" style="--d:0"><span class="why__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3 data-i18n="why.1t">Wide Range of Services</h3><p data-i18n="why.1d">Hair, makeup, skin and nails under one roof.</p></div></li>
+          <li class="why__item reveal" style="--d:1"><span class="why__icon why__icon--coral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14.5c2.4 0 4 1.6 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3 data-i18n="why.2t">For Men &amp; Women</h3><p data-i18n="why.2d">A unisex salon, so the whole family can come along.</p></div></li>
+          <li class="why__item reveal" style="--d:2"><span class="why__icon why__icon--yellow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3 data-i18n="why.3t">Hygienic &amp; Safe</h3><p data-i18n="why.3d">Clean tools and a tidy, comfortable space.</p></div></li>
+          <li class="why__item reveal" style="--d:3"><span class="why__icon why__icon--teal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3 data-i18n="why.4t">Friendly Team</h3><p data-i18n="why.4d">We listen first, then style. No rush, no pressure.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROMO BANNER ============ -->
+    <section class="promo" id="promo" aria-labelledby="promo-title">
+      <svg class="wave wave--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80V30c160-30 320-30 480 0s320 30 480 0 320-30 480 0v50z"/></svg>
+      <div class="promo__inner container">
+        <div class="promo__media reveal reveal--clip">
+          <figure class="media"><img src="assets/images/package-signature.jpg" data-remote="https://images.unsplash.com/photo-1549236177-ca2f08365400?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+          <div class="spin-badge spin-badge--light" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="circlePath2" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+              <text><textPath href="#circlePath2">RELAX &#8226; REFRESH &#8226; RECHARGE &#8226; </textPath></text></svg>
+            <span class="spin-badge__core"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <div class="promo__text reveal">
+          <p class="promo__tag"><span class="promo__tag-dot" aria-hidden="true"></span><span data-i18n="promo.tag">Me-time special</span></p>
+          <h2 id="promo-title" class="promo__title" data-split data-i18n="promo.title">Hair Spa &amp; <span class="accent">Grooming</span> Days</h2>
+          <p data-i18n="promo.text">Tired hair, busy week? Book a calm hair spa, or a sharp grooming session, and walk out feeling new. Ask us on WhatsApp about current offers before you visit.</p>
+          <ul class="promo__points">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="promo.p1">Nourishing hair spa</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="promo.p2">Clean, sharp grooming</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.5a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="promo.p3">Quick skin clean up</span></li>
+          </ul>
+          <a href="#book" class="btn btn--yellow btn--lg" data-book data-magnetic data-i18n="promo.cta">Book Your Me-Time</a>
+        </div>
+      </div>
+      <span class="bubble bubble--1" aria-hidden="true"></span><span class="bubble bubble--2" aria-hidden="true"></span><span class="bubble bubble--3" aria-hidden="true"></span>
+      <svg class="wave wave--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0v50c160 30 320 30 480 0s320-30 480 0 320 30 480 0V0z"/></svg>
+    </section>
+
+    <!-- ============ 5. POPULAR PACKAGES ============ -->
     <section class="packages section" id="packages" aria-labelledby="packages-title">
       <div class="container">
         <header class="section-head section-head--center reveal">
-          <p class="eyebrow" data-i18n="pkg.eyebrow">Signature Packages</p>
-          <h2 id="packages-title" class="display" data-i18n="pkg.title">Three ways to<br><em>be looked after.</em></h2>
-          <p class="section-head__note" data-i18n="pkg.note">Thoughtfully put-together visits, each with one clear price.</p>
+          <p class="eyebrow" data-i18n="pkg.eyebrow">Popular packages</p>
+          <h2 id="packages-title" class="display" data-split data-i18n="pkg.title">More care, <span class="accent">one visit.</span></h2>
+          <p class="section-head__note" data-i18n="pkg.note">Put-together visits with one clear price. Tap a package to pre-fill your request.</p>
         </header>
-
-        <div class="packages__grid">
-          <article class="package package--signature reveal">
-            <figure class="package__media media"><img src="assets/images/package-signature.jpg" data-remote="https://images.unsplash.com/photo-1549236177-ca2f08365400?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Woman touching freshly styled hair" loading="lazy" decoding="async"><span class="package__num">01</span></figure>
-            <div class="package__body">
-              <h3 data-i18n="pkg.signature.title">The Signature Experience</h3>
-              <p data-i18n="pkg.signature.desc">A complete refresh: haircut, wash and styling in one easy, unhurried visit.</p>
-              <ul class="package__list"><li data-i18n="pkg.item.haircut">Haircut</li><li data-i18n="pkg.item.wash">Wash</li><li data-i18n="pkg.item.styling">Styling</li></ul>
-              <div class="price">
-                <span class="price__label" data-i18n="pkg.from">Package price</span>
-                <span class="price__amount">&#8377;999</span>
+        <div class="pkg-grid">
+          <article class="pkg pkg--std reveal" style="--d:1">
+            <figure class="pkg__media media"><img src="assets/images/wedding-groom.jpg" data-remote="https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?auto=format&fit=crop&crop=faces,edges&q=72&w=800&h=1000" width="800" height="1000" alt="Close-up of a clipper fade men's haircut" loading="lazy" decoding="async"></figure>
+            <span class="pkg__num" aria-hidden="true">01</span>
+            <div class="pkg__body">
+              <h3 class="pkg__title" data-i18n="pkg.signature.title">The Signature Experience</h3>
+              <p data-i18n="pkg.signature.desc">A complete refresh: haircut, wash and a blow-dry finish in one easy visit.</p>
+              <ul class="pkg__list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.cut">Haircut &amp; styling</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.wash">Hair wash</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.blow">Blow-dry finish</span></li></ul>
+              <div class="pkg__foot">
+                <p class="pkg__price"><span class="pkg__price-label" data-i18n="pkg.from">Package price</span><span class="pkg__amount">&#8377;999</span></p>
+                <a href="#book" class="btn btn--solid btn--small" data-package="signature" data-magnetic data-i18n="pkg.request">Request this package</a>
               </div>
-              <a href="#book" class="btn btn--ghost" data-package="signature" data-i18n="pkg.request">Request this package</a>
             </div>
           </article>
-          <article class="package package--revival reveal">
-            <figure class="package__media media"><img src="assets/images/package-revival.jpg" data-remote="https://images.unsplash.com/photo-1668885973738-d9f83d172912?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Woman with long, soft, nourished hair" loading="lazy" decoding="async"><span class="package__num">02</span></figure>
-            <div class="package__body">
-              <h3 data-i18n="pkg.revival.title">The Hair Revival</h3>
-              <p data-i18n="pkg.revival.desc">A slower session of hair spa, treatment and styling for hair that needs a little rest.</p>
-              <ul class="package__list"><li data-i18n="pkg.item.spa">Hair spa</li><li data-i18n="pkg.item.treatment">Treatment</li><li data-i18n="pkg.item.styling">Styling</li></ul>
-              <div class="price">
-                <span class="price__label" data-i18n="pkg.from">Package price</span>
-                <span class="price__amount">&#8377;1,999</span>
+          <article class="pkg pkg--popular reveal" style="--d:2">
+            <figure class="pkg__media media"><img src="assets/images/package-revival.jpg" data-remote="https://images.unsplash.com/photo-1668885973738-d9f83d172912?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Woman with long, soft hair and a red beaded necklace, outdoors" loading="lazy" decoding="async"></figure>
+            <span class="pkg__num" aria-hidden="true">02</span>
+            <div class="pkg__body">
+              <h3 class="pkg__title" data-i18n="pkg.revival.title">The Hair Revival</h3>
+              <p data-i18n="pkg.revival.desc">Hair spa, smoothing care and a styling finish for hair that needs a little rest.</p>
+              <ul class="pkg__list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.spa">Hair spa</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.keratin">Smoothing care</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.finish">Styling finish</span></li></ul>
+              <div class="pkg__foot">
+                <p class="pkg__price"><span class="pkg__price-label" data-i18n="pkg.from">Package price</span><span class="pkg__amount">&#8377;1,999</span></p>
+                <a href="#book" class="btn btn--coral btn--small" data-package="revival" data-magnetic data-i18n="pkg.request">Request this package</a>
               </div>
-              <a href="#book" class="btn btn--ghost" data-package="revival" data-i18n="pkg.request">Request this package</a>
             </div>
           </article>
-          <article class="package package--wedding reveal">
-            <figure class="package__media media"><img src="assets/images/package-wedding.jpg" data-remote="https://images.unsplash.com/photo-1588842867976-fd084ca2c87b?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Bride in a red and white outfit with a gold headpiece" loading="lazy" decoding="async"><span class="package__num">03</span></figure>
-            <div class="package__body">
-              <h3 data-i18n="pkg.wedding.title">The Wedding Experience</h3>
-              <p data-i18n="pkg.wedding.desc">Bridal styling and groom grooming for the most photographed days of your life.</p>
-              <ul class="package__list"><li data-i18n="pkg.item.bridal">Bridal styling</li><li data-i18n="pkg.item.groom">Groom grooming</li></ul>
-              <div class="price">
-                <span class="price__label" data-i18n="pkg.from">Package price</span>
-                <span class="price__amount">&#8377;4,999</span>
+          <article class="pkg pkg--std reveal" style="--d:3">
+            <figure class="pkg__media media"><img src="assets/images/package-wedding.jpg" data-remote="https://images.unsplash.com/photo-1588842867976-fd084ca2c87b?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Indian bride with bridal makeup, a maang tikka and a pink dupatta" loading="lazy" decoding="async"></figure>
+            <span class="pkg__num" aria-hidden="true">03</span>
+            <div class="pkg__body">
+              <h3 class="pkg__title" data-i18n="pkg.wedding.title">The Wedding Experience</h3>
+              <p data-i18n="pkg.wedding.desc">Bridal makeup and hair, plus groom grooming, planned together for the big day.</p>
+              <ul class="pkg__list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.bridal">HD bridal makeup</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.hair">Bridal hair</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg.item.groom">Groom grooming</span></li></ul>
+              <div class="pkg__foot">
+                <p class="pkg__price"><span class="pkg__price-label" data-i18n="pkg.from">Package price</span><span class="pkg__amount">&#8377;4,999</span></p>
+                <a href="#book" class="btn btn--solid btn--small" data-package="wedding" data-magnetic data-i18n="pkg.request">Request this package</a>
               </div>
-              <a href="#book" class="btn btn--ghost" data-package="wedding" data-i18n="pkg.request">Request this package</a>
             </div>
           </article>
         </div>
-
       </div>
     </section>
 
-    <!-- ============ THE WEDDING EDIT ============ -->
-    <section class="wedding section" id="wedding" aria-labelledby="wedding-title">
-      <div class="container wedding__grid">
-        <figure class="wedding__main media reveal"><img src="assets/images/wedding-couple.jpg" data-remote="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&crop=faces,edges&q=72&w=1200&h=1500" width="1200" height="1500" alt="Couple in traditional Indian wedding attire standing together by a river" loading="lazy" decoding="async"></figure>
-
-        <div class="wedding__text reveal">
-          <p class="eyebrow eyebrow--light" data-i18n="wed.eyebrow">The Wedding Edit</p>
-          <h2 id="wedding-title" class="wedding__title" data-i18n="wed.title">A beautiful beginning, <em>together.</em></h2>
-          <p class="wedding__lead" data-i18n="wed.lead">Wedding season is about two people getting ready for the same day.</p>
-          <p data-i18n="wed.body">Bridal styling that feels like you on your best day. Groom grooming that is sharp, clean and quietly confident. And the idea of getting ready side by side, so the photographs look like they belong together.</p>
-          <p class="wedding__note" data-i18n="wed.note">Book bridal and groom appointments together, and we'll plan both looks side by side.</p>
-          <a href="#book" class="btn btn--light" data-book data-package="wedding" data-i18n="wed.cta">Plan Your Wedding Look</a>
-        </div>
-
-        <figure class="wedding__small wedding__small--1 media reveal"><img src="assets/images/wedding-bride.jpg" data-remote="https://images.unsplash.com/photo-1654764746225-e63f5e90facd?auto=format&fit=crop&crop=faces,edges&q=72&w=800&h=1000" width="800" height="1000" alt="Bride in a red and gold bridal outfit" loading="lazy" decoding="async"><figcaption class="wedding__label" data-i18n="wed.bride">The Bride</figcaption></figure>
-        <figure class="wedding__small wedding__small--2 media reveal"><img src="assets/images/wedding-groom.jpg" data-remote="https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?auto=format&fit=crop&crop=faces,edges&q=72&w=800&h=1000" width="800" height="1000" alt="Barber grooming a man's hair, warm steam in the background" loading="lazy" decoding="async"><figcaption class="wedding__label" data-i18n="wed.groom">The Groom</figcaption></figure>
+    <!-- Horizontal image strip -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip__track">
+        <figure class="strip__item media"><img src="assets/images/package-signature.jpg" data-remote="https://images.unsplash.com/photo-1549236177-ca2f08365400?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/gallery-2.jpg" data-remote="https://images.unsplash.com/photo-1759675905846-d9ec793714af?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=900" width="900" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/service-colour.jpg" data-remote="https://images.unsplash.com/photo-1573516193421-e587039fb189?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/wedding-bride.jpg" data-remote="https://images.unsplash.com/photo-1654764746225-e63f5e90facd?auto=format&fit=crop&crop=faces,edges&q=72&w=800&h=1000" width="800" height="1000" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/gallery-5.jpg" data-remote="https://images.unsplash.com/photo-1678715244175-545143635a79?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/offer.jpg" data-remote="https://images.unsplash.com/photo-1605980625982-b128a7e7fde2?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" width="1100" height="1375" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/gallery-4.jpg" data-remote="https://images.unsplash.com/photo-1599407365109-d62ea7d81a42?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/service-haircut.jpg" data-remote="https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?auto=format&fit=crop&crop=faces,edges&q=72&w=1600&h=1100" width="1600" height="1100" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/package-signature.jpg" data-remote="https://images.unsplash.com/photo-1549236177-ca2f08365400?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/gallery-2.jpg" data-remote="https://images.unsplash.com/photo-1759675905846-d9ec793714af?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=900" width="900" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/service-colour.jpg" data-remote="https://images.unsplash.com/photo-1573516193421-e587039fb189?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/wedding-bride.jpg" data-remote="https://images.unsplash.com/photo-1654764746225-e63f5e90facd?auto=format&fit=crop&crop=faces,edges&q=72&w=800&h=1000" width="800" height="1000" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/gallery-5.jpg" data-remote="https://images.unsplash.com/photo-1678715244175-545143635a79?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/offer.jpg" data-remote="https://images.unsplash.com/photo-1605980625982-b128a7e7fde2?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" width="1100" height="1375" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/gallery-4.jpg" data-remote="https://images.unsplash.com/photo-1599407365109-d62ea7d81a42?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="strip__item media"><img src="assets/images/service-haircut.jpg" data-remote="https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?auto=format&fit=crop&crop=faces,edges&q=72&w=1600&h=1100" width="1600" height="1100" alt="" loading="lazy" decoding="async"></figure>
       </div>
-    </section>
+    </div>
 
-    <!-- ============ GALLERY ============ -->
+    <!-- ============ 6. GALLERY ============ -->
     <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <header class="gallery__head reveal">
-          <div>
+        <header class="section-head section-head--split">
+          <div class="reveal">
             <p class="eyebrow" data-i18n="gal.eyebrow">Gallery</p>
-            <h2 id="gallery-title" class="display" data-i18n="gal.title">A glimpse of <em>the mood.</em></h2>
+            <h2 id="gallery-title" class="display" data-split data-i18n="gal.title">Looks we <span class="accent">love.</span></h2>
           </div>
-          <p class="gallery__disclaimer" data-i18n="gal.note">An inspiration board of stock photography, not our own salon work. To see real looks from Glimpse, follow us on Instagram.</p>
+          <div class="reveal">
+            <p class="section-head__note" data-i18n="gal.note">A mood board of licensed stock photos, not photos of our own clients. For real work from Glimpse, see our Instagram.</p>
+            <a class="link-arrow" href="https://www.instagram.com/glimpsesalon_by_shailja/reels/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span data-i18n="gal.cta">See our work on Instagram</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </header>
-
-        <div class="gallery__grid">
-          <figure class="g g--1 media reveal"><img src="assets/images/gallery-1.jpg" data-remote="https://images.unsplash.com/photo-1632681255696-f1b3d8c6d190?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1350" width="900" height="1350" alt="Bride in white holding a bouquet" loading="lazy" decoding="async"></figure>
-          <figure class="g g--2 media reveal"><img src="assets/images/gallery-2.jpg" data-remote="https://images.unsplash.com/photo-1759675905846-d9ec793714af?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=900" width="900" height="900" alt="Styled hair with a floral accessory and gold earring" loading="lazy" decoding="async"></figure>
-          <figure class="g g--3 media reveal"><img src="assets/images/gallery-3.jpg" data-remote="https://images.unsplash.com/photo-1647584404860-c6ab77fda29d?auto=format&fit=crop&crop=faces,edges&q=72&w=1400&h=900" width="1400" height="900" alt="Bride and groom embracing" loading="lazy" decoding="async"></figure>
-          <figure class="g g--4 media reveal"><img src="assets/images/gallery-4.jpg" data-remote="https://images.unsplash.com/photo-1599407365109-d62ea7d81a42?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Portrait with sleek black hair and red lipstick" loading="lazy" decoding="async"></figure>
-          <figure class="g g--5 media reveal"><img src="assets/images/gallery-5.jpg" data-remote="https://images.unsplash.com/photo-1678715244175-545143635a79?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Bride in a blue lehenga with jewellery" loading="lazy" decoding="async"></figure>
-          <figure class="g g--6 media reveal"><img src="assets/images/gallery-6.jpg" data-remote="https://images.unsplash.com/photo-1610889957733-ce9a7bde0da3?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Portrait with soft blonde waves and red lipstick" loading="lazy" decoding="async"></figure>
-          <figure class="g g--7 media reveal"><img src="assets/images/gallery-7.jpg" data-remote="https://images.unsplash.com/photo-1614246036779-bd8641086255?auto=format&fit=crop&crop=faces,edges&q=72&w=1400&h=900" width="1400" height="900" alt="Blonde hair against a pale wall" loading="lazy" decoding="async"></figure>
-        </div>
-
-        <p class="gallery__cta reveal">
-          <a class="link-arrow" href="https://www.instagram.com/glimpsesalon_by_shailja/reels/?hl=en" target="_blank" rel="noopener noreferrer"><span data-i18n="gal.cta">See our work on Instagram</span> <span aria-hidden="true">&rarr;</span></a>
-        </p>
+        <ul class="gal-grid">
+          <li class="gal gal--tall reveal" style="--d:0">
+            <button type="button" class="gal__btn" data-lightbox="0" data-full="assets/images/gallery-2.jpg" data-remote="https://images.unsplash.com/photo-1759675905846-d9ec793714af?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=900" aria-label="Open photo 1 of 6: Half-up curls with floral pins and a gold earring, seen from behind">
+              <figure class="media"><img src="assets/images/gallery-2.jpg" data-remote="https://images.unsplash.com/photo-1759675905846-d9ec793714af?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=900" width="900" height="900" alt="Half-up curls with floral pins and a gold earring, seen from behind" loading="lazy" decoding="async"></figure>
+              <span class="gal__zoom" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <li class="gal gal--tall reveal" style="--d:1">
+            <button type="button" class="gal__btn" data-lightbox="1" data-full="assets/images/wedding-couple.jpg" data-remote="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&crop=faces,edges&q=72&w=1200&h=1500" aria-label="Open photo 2 of 6: Couple in traditional Indian wedding attire standing by a river">
+              <figure class="media"><img src="assets/images/wedding-couple.jpg" data-remote="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&crop=faces,edges&q=72&w=1200&h=1500" width="1200" height="1500" alt="Couple in traditional Indian wedding attire standing by a river" loading="lazy" decoding="async"></figure>
+              <span class="gal__zoom" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <li class="gal gal--std reveal" style="--d:2">
+            <button type="button" class="gal__btn" data-lightbox="2" data-full="assets/images/service-colour.jpg" data-remote="https://images.unsplash.com/photo-1573516193421-e587039fb189?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" aria-label="Open photo 3 of 6: Auburn braid finished with a small flower clip">
+              <figure class="media"><img src="assets/images/service-colour.jpg" data-remote="https://images.unsplash.com/photo-1573516193421-e587039fb189?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Auburn braid finished with a small flower clip" loading="lazy" decoding="async"></figure>
+              <span class="gal__zoom" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <li class="gal gal--std reveal" style="--d:0">
+            <button type="button" class="gal__btn" data-lightbox="3" data-full="assets/images/gallery-6.jpg" data-remote="https://images.unsplash.com/photo-1610889957733-ce9a7bde0da3?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" aria-label="Open photo 4 of 6: Dramatic portrait with soft makeup and a hand near the face">
+              <figure class="media"><img src="assets/images/gallery-6.jpg" data-remote="https://images.unsplash.com/photo-1610889957733-ce9a7bde0da3?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="Dramatic portrait with soft makeup and a hand near the face" loading="lazy" decoding="async"></figure>
+              <span class="gal__zoom" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <li class="gal gal--tall reveal" style="--d:1">
+            <button type="button" class="gal__btn" data-lightbox="4" data-full="assets/images/offer.jpg" data-remote="https://images.unsplash.com/photo-1605980625982-b128a7e7fde2?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" aria-label="Open photo 5 of 6: Hair sectioned in foils during a colour service">
+              <figure class="media"><img src="assets/images/offer.jpg" data-remote="https://images.unsplash.com/photo-1605980625982-b128a7e7fde2?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" width="1100" height="1375" alt="Hair sectioned in foils during a colour service" loading="lazy" decoding="async"></figure>
+              <span class="gal__zoom" aria-hidden="true">+</span>
+            </button>
+          </li>
+          <li class="gal gal--wide reveal" style="--d:2">
+            <button type="button" class="gal__btn" data-lightbox="5" data-full="assets/images/gallery-3.jpg" data-remote="https://images.unsplash.com/photo-1647584404860-c6ab77fda29d?auto=format&fit=crop&crop=faces,edges&q=72&w=1400&h=900" aria-label="Open photo 6 of 6: Bride in a veil embracing the groom">
+              <figure class="media"><img src="assets/images/gallery-3.jpg" data-remote="https://images.unsplash.com/photo-1647584404860-c6ab77fda29d?auto=format&fit=crop&crop=faces,edges&q=72&w=1400&h=900" width="1400" height="900" alt="Bride in a veil embracing the groom" loading="lazy" decoding="async"></figure>
+              <span class="gal__zoom" aria-hidden="true">+</span>
+            </button>
+          </li>
+        </ul>
+        <a class="game-teaser reveal" href="style-game.html">
+          <span class="game-teaser__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8.8v6.4l5-3.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="game-teaser__text"><strong data-i18n="exp.gameTitle">Find Your Style</strong><span data-i18n="exp.gameText">A 3-minute mini-game: match looks to occasions and flip the memory cards.</span></span>
+          <span class="game-teaser__go"><span data-i18n="exp.play">Play now</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </div>
     </section>
 
-    <!-- ============ PLAY & EXPLORE ============ -->
-    <section class="explore section" id="explore" aria-labelledby="explore-title">
+    <!-- ============ 7. ABOUT ============ -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__visual reveal reveal--left">
+          <figure class="about__media media" data-parallax="-0.04"><img src="assets/images/about.jpg" data-remote="https://images.unsplash.com/photo-1633681926035-ec1ac984418a?auto=format&fit=crop&crop=faces,edges&q=72&w=1100&h=1375" width="1100" height="1375" alt="Modern salon interior with round mirrors and black styling chairs" loading="lazy" decoding="async"></figure>
+          <div class="about__note"><span class="about__note-big">12</span><span data-i18n="about.noteServices">services under one roof</span></div>
+        </div>
+        <div class="about__text reveal reveal--right">
+          <p class="eyebrow" data-i18n="about.eyebrow">About us</p>
+          <h2 id="about-title" class="display" data-split data-i18n="about.title">Beauty Begins <span class="accent">With You.</span></h2>
+          <p class="lead" data-i18n="about.lead">Glimpse Salon by Shailja is a friendly neighbourhood salon in Jhansi for hair, beauty and grooming.</p>
+          <p data-i18n="about.body">Come in with a photo, an idea or just a feeling. We listen first, suggest what will suit your face, hair and routine, and then take our time to get it right, whether it's a quick trim, a hair spa or your wedding look.</p>
+          <ul class="info-chips">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="about.chipPlace">Jhansi, Uttar Pradesh</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="about.chipHours">By appointment</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14.5c2.4 0 4 1.6 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="about.chipUnisex">For everyone, unisex salon</span></li>
+          </ul>
+          <a class="btn btn--outline" href="#visit" data-magnetic><span data-i18n="about.cta">Plan your visit</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. OPENING HOURS & LOCATION ============ -->
+    <section class="visit section" id="visit" aria-labelledby="visit-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="exp.eyebrow">Play &amp; Explore</p>
-          <h2 id="explore-title" class="display" data-i18n="exp.title">A little <em>fun.</em></h2>
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="visit.eyebrow">Opening hours &amp; location</p>
+          <h2 id="visit-title" class="display" data-split data-i18n="visit.title">Come say <span class="accent">hello.</span></h2>
         </header>
-        <div class="explore__grid">
-          <a class="explore-card explore-card--game reveal" href="style-game.html">
-            <span class="explore-card__kicker" data-i18n="exp.gameKicker">Mini-game &middot; 3 minutes</span>
-            <span class="explore-card__title" data-i18n="exp.gameTitle">Find Your Style</span>
-            <span class="explore-card__text" data-i18n="exp.gameText">Match hairstyles to occasions, flip the memory cards and unlock style rewards.</span>
-            <span class="explore-card__go"><span data-i18n="exp.play">Play now</span> <span aria-hidden="true">&rarr;</span></span>
-          </a>
-          <a class="explore-card explore-card--blog reveal" href="blog.html">
-            <span class="explore-card__kicker" data-i18n="exp.blogKicker">The Glimpse Journal</span>
-            <span class="explore-card__title" data-i18n="exp.blogTitle">Hair notes, coming soon</span>
-            <span class="explore-card__text" data-i18n="exp.blogText">Hair care tips, trends and bridal inspiration are on the way.</span>
-            <span class="explore-card__go"><span data-i18n="exp.visit">Visit the blog</span> <span aria-hidden="true">&rarr;</span></span>
-          </a>
-          <a class="explore-card explore-card--reviews reveal" href="feedback.html">
-            <span class="explore-card__kicker" data-i18n="exp.revKicker">Reviews</span>
-            <span class="explore-card__title" data-i18n="exp.revTitle">Your words, your way</span>
-            <span class="explore-card__text" data-i18n="exp.revText">Tell us how your visit felt, in a few honest lines.</span>
-            <span class="explore-card__go"><span data-i18n="exp.revGo">Share feedback</span> <span aria-hidden="true">&rarr;</span></span>
-          </a>
+        <div class="visit__grid">
+          <article class="visit-card reveal" style="--d:0">
+            <span class="visit-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 data-i18n="visit.addrTitle">Address</h3>
+            <p data-contact="address">Elite Crossing, Jhokan Bagh<br>Jhansi, Uttar Pradesh</p>
+            <a class="link-arrow" data-contact="maps" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.directions">Get directions</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="visit-card visit-card--green reveal" style="--d:1">
+            <span class="visit-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 data-i18n="visit.hoursTitle">Opening hours</h3>
+            <p class="visit-card__big" data-i18n="visit.hours">By appointment</p>
+            <p data-i18n="visit.hoursNote">Please call or message us to check today's timings before you come.</p>
+          </article>
+          <article class="visit-card reveal" style="--d:2">
+            <span class="visit-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 data-i18n="visit.callTitle">Call or WhatsApp</h3>
+            <p><a class="visit-card__phone" data-contact="phone" href="#"></a></p>
+            <a class="link-arrow" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.waUs">WhatsApp us</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ APPOINTMENT BOOKING ============ -->
+    <!-- ============ 9. APPOINTMENT BOOKING ============ -->
     <section class="booking section" id="book" aria-labelledby="book-title">
       <div class="container booking__grid">
         <div class="booking__intro reveal">
           <p class="eyebrow" data-i18n="book.eyebrow">Appointment</p>
-          <h2 id="book-title" class="display" data-i18n="book.title">Your chair<br><em>is waiting.</em></h2>
-          <p data-i18n="book.intro">Choose one package, or pick as many individual services as you like. Share a preferred date and time and any notes for your stylist.</p>
-          <p class="booking__demo" data-i18n="book.demo">Send your request here, then tap once to share it with us on WhatsApp. We'll reply to confirm your slot.</p>
+          <h2 id="book-title" class="display" data-split data-i18n="book.title">Your chair <span class="accent">is waiting.</span></h2>
+          <p data-i18n="book.intro">Pick one package, or as many services as you like. Share a preferred date and time and any notes for your stylist.</p>
+          <ol class="booking__steps">
+            <li><span>1</span><span data-i18n="book.s1">Fill in the form</span></li>
+            <li><span>2</span><span data-i18n="book.s2">Send it to us on WhatsApp</span></li>
+            <li><span>3</span><span data-i18n="book.s3">We reply to confirm a slot</span></li>
+          </ol>
+          <p class="booking__demo" data-i18n="book.demo">This form does not book a slot by itself. It prepares a WhatsApp message for you to send, and we reply to confirm.</p>
         </div>
 
         <div class="booking__panel reveal">
@@ -342,17 +620,25 @@
               <legend><span data-i18n="form.modeLegend">What would you like to book?</span> <span class="req" aria-hidden="true">*</span></legend>
               <div class="segmented">
                 <label class="segment"><input type="radio" name="mode" value="services" checked><span><strong data-i18n="form.modeServices">Individual services</strong><small data-i18n="form.modeServicesHint">Pick one or more</small></span></label>
-                <label class="segment"><input type="radio" name="mode" value="package"><span><strong data-i18n="form.modePackage">A signature package</strong><small data-i18n="form.modePackageHint">One complete visit, one price</small></span></label>
+                <label class="segment"><input type="radio" name="mode" value="package"><span><strong data-i18n="form.modePackage">A package</strong><small data-i18n="form.modePackageHint">One complete visit, one price</small></span></label>
               </div>
             </fieldset>
 
             <fieldset class="field choice-group" id="services-group" aria-describedby="services-error">
               <legend data-i18n="form.servicesLegend">Choose your services</legend>
               <div class="choices">
-                <label class="choice"><input type="checkbox" name="services" value="haircut"><span data-i18n="svc.haircut.one">Haircut</span></label>
-                <label class="choice"><input type="checkbox" name="services" value="colour"><span data-i18n="svc.colour.one">Hair Colour</span></label>
-                <label class="choice"><input type="checkbox" name="services" value="styling"><span data-i18n="svc.styling.one">Hair Styling</span></label>
-                <label class="choice"><input type="checkbox" name="services" value="treatment"><span data-i18n="svc.treatment.one">Hair Treatment</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="cut"><span data-i18n="svc.cut.title">Haircut &amp; Styling</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="keratin"><span data-i18n="svc.keratin.title">Hair Keratin</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="spa"><span data-i18n="svc.spa.title">Hair Spa</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="bridal"><span data-i18n="svc.bridal.title">HD Bridal Makeup</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="celebrity"><span data-i18n="svc.celebrity.title">Celebrity Makeup</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="reception"><span data-i18n="svc.reception.title">Reception Makeup</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="facial"><span data-i18n="svc.facial.title">Facials &amp; Skin Care</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="cleanup"><span data-i18n="svc.cleanup.title">Clean Up</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="threading"><span data-i18n="svc.threading.title">Threading</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="waxing"><span data-i18n="svc.waxing.title">Waxing</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="manicure"><span data-i18n="svc.manicure.title">Manicure</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="pedicure"><span data-i18n="svc.pedicure.title">Pedicure</span></label>
               </div>
               <p class="field__error" id="services-error" aria-live="polite"></p>
             </fieldset>
@@ -373,13 +659,13 @@
             </div>
 
             <div class="form-alert" id="form-alert" role="alert" tabindex="-1" hidden></div>
-            <button type="submit" class="btn btn--solid btn--block" data-book data-i18n="form.submit">Send Request</button>
+            <button type="submit" class="btn btn--solid btn--block btn--lg" data-book data-i18n="form.submit">Send Request</button>
             <p class="form__fineprint" data-i18n="form.fineprint">Your details are only used to prepare your WhatsApp message. Nothing is stored on this website.</p>
           </form>
 
-          <!-- Thank-you message (filled in by script.js after validation) -->
           <div class="thanks" id="thanks" hidden tabindex="-1">
-            <p class="eyebrow" data-i18n="thanks.eyebrow">Thank you</p>
+            <div class="thanks__burst" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <p class="eyebrow" data-i18n="thanks.eyebrow">Almost done</p>
             <h3 class="thanks__title" id="thanks-title"></h3>
             <p class="thanks__text" id="thanks-text"></p>
             <ol class="next-steps">
@@ -390,8 +676,8 @@
             <div class="thanks__summary" id="thanks-summary"></div>
             <p class="thanks__demo" id="thanks-demo"></p>
             <div class="thanks__actions">
-              <a class="btn btn--solid" id="thanks-whatsapp" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-i18n="thanks.whatsapp">Send on WhatsApp</a>
-              <button type="button" class="btn btn--ghost" id="thanks-reset" data-i18n="thanks.again">Make another request</button>
+              <a class="btn btn--solid" id="thanks-whatsapp" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor"/></svg> <span data-i18n="thanks.whatsapp">Send on WhatsApp</span></a>
+              <button type="button" class="btn btn--outline" id="thanks-reset" data-i18n="thanks.again">Make another request</button>
             </div>
           </div>
         </div>
@@ -400,60 +686,66 @@
 
   </main>
 
-  <!-- ============ CONTACT & FOOTER ============ -->
+  <!-- Gallery lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" data-i18n-attr="aria-label:lb.label" hidden>
+    <button type="button" class="lightbox__close" id="lb-close" aria-label="Close photo viewer" data-i18n-attr="aria-label:lb.close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Previous photo" data-i18n-attr="aria-label:lb.prev"><span aria-hidden="true">&larr;</span></button>
+    <figure class="lightbox__figure">
+      <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <figcaption class="lightbox__caption"><span id="lb-count"></span> <span id="lb-cap"></span></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Next photo" data-i18n-attr="aria-label:lb.next"><span aria-hidden="true">&rarr;</span></button>
+  </div>
+
+  <!-- ============ CTA BAND + FOOTER ============ -->
   <footer class="footer" id="contact" aria-labelledby="contact-title">
     <div class="container">
-
-      <div class="footer__cta">
-        <div>
-          <p class="eyebrow" data-i18n="footer.eyebrow">Visit us in Jhansi</p>
-          <h2 id="contact-title" class="footer__title" data-i18n="footer.title">Ready for your<br><em>glimpse?</em></h2>
+      <div class="cta-band reveal">
+        <svg class="leaf-deco cta-band__leaf cta-band__leaf--l" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 155C58 110 60 60 64 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M61 120c-22-4-38-20-40-40 22 2 37 18 40 40zM62 92c20-6 33-22 34-42-20 4-33 20-34 42zM62 62c-17-6-27-20-27-36 17 4 27 18 27 36zM63 38c14-6 22-17 22-30-14 4-22 15-22 30z" fill="currentColor" opacity=".9"/></svg>
+        <svg class="leaf-deco cta-band__leaf cta-band__leaf--r" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 155C58 110 60 60 64 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M61 120c-22-4-38-20-40-40 22 2 37 18 40 40zM62 92c20-6 33-22 34-42-20 4-33 20-34 42zM62 62c-17-6-27-20-27-36 17 4 27 18 27 36zM63 38c14-6 22-17 22-30-14 4-22 15-22 30z" fill="currentColor" opacity=".9"/></svg>
+        <div class="cta-band__text">
+          <h2 id="contact-title" class="cta-band__title" data-i18n="footer.title">Ready for a <span class="accent">fresh look?</span></h2>
+          <p data-i18n="footer.text">Send us your preferred date and time. We'll reply on WhatsApp to confirm a slot.</p>
         </div>
-        <div class="footer__actions">
-          <a href="#book" class="btn btn--solid" data-book data-i18n="cta.book">Book Appointment</a>
-          <a href="#" class="btn btn--outline-light" data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor"/></svg> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
+        <div class="cta-band__actions">
+          <a href="#book" class="btn btn--coral" data-book data-magnetic data-i18n="cta.book">Book Appointment</a>
+          <a href="#" class="btn btn--ghost-light" data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor"/></svg> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
         </div>
       </div>
 
       <div class="footer__grid">
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.address">Address</span>
-          <p data-contact="address">Elite Crossing, Jhokan Bagh<br>Jhansi, Uttar Pradesh</p>
-          <a class="contact-card__link" data-contact="maps" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.directions">Get directions</span> &rarr;</a>
-        </div>
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.call">Call</span>
-          <p><a class="contact-card__big" data-contact="phone" href="#"></a></p>
-          <a class="contact-card__link" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.waUs">WhatsApp us</span> &rarr;</a>
-        </div>
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.hours">Hours</span>
-          <p data-i18n="footer.hoursValue">By appointment</p>
-          <p class="contact-card__muted" data-i18n="footer.hoursNote">Call or WhatsApp us to choose a time.</p>
-        </div>
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.follow">Follow</span>
+        <div class="footer__brand">
+          <a href="index.html#top" class="logo logo--footer" aria-label="Glimpse Salon by Shailja, home" data-i18n-attr="aria-label:nav.home"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="var(--logo-bg)"/><path d="M12 27c0-9 6-15 17-16-1 11-7 17-16 17" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28l9-9" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="29.5" cy="10.5" r="2.4" fill="#F5D66D"/></svg><span class="logo__text"><span class="logo__name">Glimpse Salon</span><span class="logo__by">by Shailja</span></span></a>
+          <p data-i18n="footer.about">Hair, beauty and grooming for women and men in Jhansi.</p>
           <a class="social" href="https://www.instagram.com/glimpsesalon_by_shailja/reels/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a>
         </div>
+        <div class="footer__col">
+          <h3 class="footer__head" data-i18n="footer.visit">Visit</h3>
+          <p data-contact="address">Elite Crossing, Jhokan Bagh<br>Jhansi, Uttar Pradesh</p>
+          <a class="footer__link" data-contact="maps" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.directions">Get directions</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__head" data-i18n="footer.call">Call or WhatsApp</h3>
+          <p><a class="footer__phone" data-contact="phone" href="#"></a></p>
+          <p class="footer__muted" data-i18n="footer.hoursNote">Appointments by request. Message us to check today's timings.</p>
+        </div>
+        <nav class="footer__col" aria-label="Footer" data-i18n-attr="aria-label:footer.navLabel">
+          <h3 class="footer__head" data-i18n="footer.explore">Explore</h3>
+          <ul class="footer__nav">
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#packages" data-i18n="nav.packages">Packages</a></li>
+            <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+            <li><a href="feedback.html" data-i18n="nav.reviews">Reviews</a></li>
+            <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="style-game.html" data-i18n="nav.game">Style Game</a></li>
+          </ul>
+        </nav>
       </div>
 
-      <nav class="footer__nav" aria-label="Footer" data-i18n-attr="aria-label:footer.navLabel">
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="#packages" data-i18n="nav.packages">Packages</a>
-        <a href="#wedding" data-i18n="nav.weddings">Weddings</a>
-        <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
-        <a href="blog.html" data-i18n="nav.blog">Blog</a>
-        <a href="feedback.html" data-i18n="nav.reviews">Reviews</a>
-        <a href="style-game.html" data-i18n="nav.game">Style Game</a>
-        <a href="#book" data-i18n="nav.book">Book</a>
-      </nav>
-
-      <p class="footer__giant" aria-hidden="true">GLIMPSE</p>
-
+      <p class="footer__giant" aria-hidden="true">glimpse<span>.</span></p>
       <div class="footer__bottom">
-        <p>&copy; 2026 Glimpse Salon by Shailja &middot; Jhansi</p>
-        <p data-i18n="footer.tagline">Hair studio in Jhansi &middot; Cuts, colour, styling, treatments and weddings</p>
+        <p>&copy; 2026 Glimpse Salon by Shailja &middot; <span data-i18n="hero.city">Jhansi</span></p>
+        <p data-i18n="footer.photoNote">Photos on this website are licensed stock images used for illustration.</p>
       </div>
     </div>
   </footer>
@@ -463,17 +755,45 @@
     <a href="#book" class="btn btn--solid btn--block" data-book data-i18n="cta.book">Book Appointment</a>
   </div>
 
-  <!-- Floating controls: background music + Easy Access -->
   <div class="dock">
-    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" data-src="assets/audio/salon-ambience.mp3">
-      <span class="music-toggle__icon" aria-hidden="true">&#9835;</span>
-      <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="music-toggle__text">Play Music</span>
-    </button>
+    <div class="music" id="music">
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" data-base="assets/audio/" data-src="assets/audio/salon-ambience.mp3">
+        <span class="music-toggle__icon" aria-hidden="true">&#9835;</span>
+        <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-toggle__text">Play Music</span>
+      </button>
+      <button class="music-more" id="music-more" type="button" aria-expanded="false" aria-controls="music-panel" aria-label="Choose a track and volume" data-i18n-attr="aria-label:music.more">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
     <button class="ea-toggle" id="ea-toggle" type="button" aria-expanded="false" aria-controls="ea-panel">
       <span class="ea-toggle__icon" aria-hidden="true">Aa</span>
       <span class="ea-toggle__text" data-i18n="ea.title">Easy Access</span>
     </button>
+  </div>
+
+  <div class="music-panel" id="music-panel" role="dialog" aria-modal="false" aria-labelledby="music-title" hidden>
+    <div class="music-panel__head">
+      <h2 id="music-title" data-i18n="music.title">Salon music</h2>
+      <button type="button" class="ea-close" id="music-close" aria-label="Close music player" data-i18n-attr="aria-label:music.close"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="music-now">
+      <span class="music-now__art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p class="music-now__text"><span class="music-now__label" data-i18n="music.selected">Selected track</span>
+        <strong id="music-track-name" aria-live="polite"></strong><span id="music-track-artist"></span></p>
+    </div>
+    <div class="music-controls">
+      <button type="button" class="music-ctrl" id="music-prev" aria-label="Previous track" data-i18n-attr="aria-label:music.prev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 6v12M18 6l-8 6 8 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      <button type="button" class="music-ctrl music-ctrl--play" id="music-play" aria-pressed="false"><span class="music-ctrl__play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="music-ctrl__pause" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="visually-hidden" id="music-play-label">Play</span></button>
+      <button type="button" class="music-ctrl" id="music-next" aria-label="Next track" data-i18n-attr="aria-label:music.next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 6v12M6 6l8 6-8 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    </div>
+    <ul class="music-list" id="music-list" aria-label="Tracks" data-i18n-attr="aria-label:music.tracks"></ul>
+    <div class="music-volume">
+      <label for="music-volume" data-i18n="music.volume">Volume</label>
+      <input type="range" id="music-volume" min="0" max="100" step="1" value="32">
+      <output for="music-volume" id="music-volume-value">32%</output>
+    </div>
+    <p class="music-note" id="music-note" hidden></p>
   </div>
 
   <div class="ea-panel" id="ea-panel" role="dialog" aria-modal="false" aria-labelledby="ea-title" hidden>
@@ -481,13 +801,22 @@
       <h2 id="ea-title" data-i18n="ea.title">Easy Access</h2>
       <button type="button" class="ea-close" id="ea-close" aria-label="Close Easy Access" data-i18n-attr="aria-label:ea.close"><span aria-hidden="true">&times;</span></button>
     </div>
-    <div class="ea-options">
-      <label class="ea-switch"><span data-i18n="ea.largeText">Larger text</span><input type="checkbox" role="switch" data-ea="large-text"></label>
-      <label class="ea-switch"><span data-i18n="ea.contrast">Higher contrast</span><input type="checkbox" role="switch" data-ea="contrast"></label>
-      <label class="ea-switch"><span data-i18n="ea.largeButtons">Larger buttons</span><input type="checkbox" role="switch" data-ea="large-buttons"></label>
+    <div class="ea-font" role="group" aria-labelledby="ea-font-label">
+      <span id="ea-font-label" data-i18n="ea.textSize">Text size</span>
+      <div class="ea-font__ctrl">
+        <button type="button" class="ea-font__btn" id="ea-font-down" aria-label="Decrease text size" data-i18n-attr="aria-label:ea.fontDown">A&minus;</button>
+        <output class="ea-font__value" id="ea-font-value" aria-live="polite">100%</output>
+        <button type="button" class="ea-font__btn" id="ea-font-up" aria-label="Increase text size" data-i18n-attr="aria-label:ea.fontUp">A+</button>
+      </div>
     </div>
-    <div class="ea-help">
-      <h3 data-i18n="ea.howTo">How to book</h3>
+    <div class="ea-options">
+      <label class="ea-switch"><span data-i18n="ea.contrast">High contrast</span><input type="checkbox" role="switch" data-ea="contrast"></label>
+      <label class="ea-switch"><span data-i18n="ea.readable">Readable font</span><input type="checkbox" role="switch" data-ea="readable"></label>
+      <label class="ea-switch"><span data-i18n="ea.links">Highlight links</span><input type="checkbox" role="switch" data-ea="links"></label>
+      <label class="ea-switch"><span data-i18n="ea.pause">Pause animations</span><input type="checkbox" role="switch" data-ea="pause"></label>
+    </div>
+    <details class="ea-help">
+      <summary data-i18n="ea.howTo">How to book</summary>
       <ol>
         <li data-i18n="ea.step1">Press any <strong>Book Appointment</strong> button.</li>
         <li data-i18n="ea.step2">Type your name and phone number.</li>
@@ -495,29 +824,31 @@
         <li data-i18n="ea.step4">Choose one package, or tick one or more services.</li>
         <li data-i18n="ea.step5">Press <strong>Send Request</strong>, then <strong>Send on WhatsApp</strong>.</li>
       </ol>
-    </div>
-    <button type="button" class="btn btn--ghost btn--small" id="ea-reset" data-i18n="ea.reset">Reset settings</button>
+    </details>
+    <button type="button" class="btn btn--outline btn--small btn--block" id="ea-reset" data-i18n="ea.reset">Reset all settings</button>
   </div>
 
-  <!-- Rose-gold scissors cursor (desktop mouse only; JS switches it on) -->
+  <!-- Scissors cursor (desktop mouse only; script.js switches it on) -->
+  <div class="cursor-trail" id="cursor-trail" aria-hidden="true"></div>
   <div class="scissors" id="scissors" aria-hidden="true">
-    <svg viewBox="0 0 40 40" width="32" height="32">
+    <span class="scissors__ring"></span>
+    <svg viewBox="0 0 40 40" width="34" height="34">
       <defs>
-        <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#E8B9A6"/>
-          <stop offset=".5" stop-color="#B76E79"/>
-          <stop offset="1" stop-color="#D4A08A"/>
+        <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F5D66D"/>
+          <stop offset=".55" stop-color="#08704F"/>
+          <stop offset="1" stop-color="#087E83"/>
         </linearGradient>
       </defs>
       <g class="blade blade--top">
-        <circle cx="9" cy="11" r="5" fill="none" stroke="url(#roseGold)" stroke-width="1.8"/>
-        <path d="M13 13 L35 24.5" stroke="url(#roseGold)" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="9" cy="11" r="5" fill="none" stroke="url(#bladeGrad)" stroke-width="2"/>
+        <path d="M13 13 L35 24.5" stroke="url(#bladeGrad)" stroke-width="2.3" stroke-linecap="round"/>
       </g>
       <g class="blade blade--bottom">
-        <circle cx="9" cy="29" r="5" fill="none" stroke="url(#roseGold)" stroke-width="1.8"/>
-        <path d="M13 27 L35 15.5" stroke="url(#roseGold)" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="9" cy="29" r="5" fill="none" stroke="url(#bladeGrad)" stroke-width="2"/>
+        <path d="M13 27 L35 15.5" stroke="url(#bladeGrad)" stroke-width="2.3" stroke-linecap="round"/>
       </g>
-      <circle cx="26.4" cy="20" r="1.5" fill="#B76E79"/>
+      <circle cx="26.4" cy="20" r="1.6" fill="#FF8B75"/>
     </svg>
   </div>
 

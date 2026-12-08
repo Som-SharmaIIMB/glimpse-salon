@@ -2,7 +2,7 @@
    FIND YOUR STYLE — mini-game (style-game.html)
    Round 1: match a hairstyle to the right occasion (5 x 20 pts)
    Round 2: find the matching photo pairs        (6 x 20 pts)
-   Maximum score: 220. Style rewards at 50, 100 and 200 points.
+   Maximum score: 220. Demo-only badges at 50, 100 and 200 points (not redeemable).
    No accounts, no personal data, nothing is saved.
    ========================================================== */
 (function () {
@@ -31,11 +31,11 @@
       "g.match": "A match! +20 points.",
       "g.doneTitle": "Your style score",
       "g.doneText": "You scored {score} out of {max} points.",
-      "g.doneUnlocked": "Unlocked: {list}.",
-      "g.doneNone": "Play again to unlock your first style reward at 50 points.",
+      "g.doneUnlocked": "Unlocked: {list}. These are demo-only game badges and cannot be redeemed at the salon.",
+      "g.doneNone": "Play again to unlock your first demo badge at 50 points.",
       "g.restart": "Play again",
       "g.book": "Book an appointment",
-      "g.unlockedToast": "{reward}!",
+      "g.unlockedToast": "{reward} unlocked! (demo badge, not redeemable)",
       /* quiz */
       "q1.style": "Sleek high ponytail", "q1.desc": "Smooth, tight and out of your face.",
       "q1.a": "Sports day at school", "q1.b": "Wedding pheras", "q1.c": "A lazy Sunday nap",
@@ -76,11 +76,11 @@
       "g.match": "जोड़ा मिल गया! +20 पॉइंट।",
       "g.doneTitle": "आपका स्टाइल स्कोर",
       "g.doneText": "आपने {max} में से {score} पॉइंट बनाए।",
-      "g.doneUnlocked": "अनलॉक हुआ: {list}।",
-      "g.doneNone": "50 पॉइंट पर पहला स्टाइल रिवॉर्ड अनलॉक करने के लिए फिर से खेलें।",
+      "g.doneUnlocked": "अनलॉक हुआ: {list}। ये सिर्फ़ डेमो गेम बैज हैं, सैलून में रिडीम नहीं किए जा सकते।",
+      "g.doneNone": "50 पॉइंट पर पहला डेमो बैज अनलॉक करने के लिए फिर से खेलें।",
       "g.restart": "फिर से खेलें",
       "g.book": "अपॉइंटमेंट बुक करें",
-      "g.unlockedToast": "{reward}!",
+      "g.unlockedToast": "{reward} अनलॉक! (डेमो बैज, रिडीम नहीं होगा)",
       "q1.style": "स्लीक हाई पोनीटेल", "q1.desc": "चिकनी, कसी हुई और चेहरे से दूर।",
       "q1.a": "स्कूल का स्पोर्ट्स डे", "q1.b": "शादी के फेरे", "q1.c": "रविवार की आलसी नींद",
       "q1.tip": "हाई पोनीटेल दौड़ते, कूदते या नाचते समय भी अपनी जगह रहती है।",

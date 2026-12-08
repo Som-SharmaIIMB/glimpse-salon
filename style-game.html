@@ -4,58 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.gameTitle">Find Your Style: a hair style mini-game | Glimpse Salon, Jhansi</title>
-  <meta name="description" content="Play Find Your Style, a quick hairstyle matching game from Glimpse Salon, Jhansi. Match looks to occasions, flip memory cards and unlock style rewards.">
-  <meta name="theme-color" content="#F6EDE5">
+  <meta name="description" content="Play Find Your Style, a quick hairstyle matching game from Glimpse Salon, Jhansi. Match looks to occasions, flip memory cards and unlock demo-only badges.">
+  <meta name="theme-color" content="#FFFDF9">
   <script>
     (function () {
+      var d = document.documentElement;
       try {
         var t = localStorage.getItem("glimpse-theme");
         if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        d.setAttribute("data-theme", t);
+        var ea = JSON.parse(localStorage.getItem("glimpse-easy-access") || "null");
+        if (ea && !Array.isArray(ea)) {
+          if (ea.font) d.setAttribute("data-font", ea.font);
+          (ea.flags || []).forEach(function (f) { d.classList.add("ea-" + f); });
+        }
+      } catch (e) { d.setAttribute("data-theme", "light"); }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 </head><body class="page-game">
 
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
 
   <!-- ============ NAVIGATION ============ -->
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
-      <a href="index.html#top" class="wordmark" aria-label="Glimpse home" data-i18n-attr="aria-label:nav.home">GLIMPSE</a>
+      <a href="index.html#top" class="logo" aria-label="Glimpse Salon by Shailja, home" data-i18n-attr="aria-label:nav.home">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="var(--logo-bg)"/><path d="M12 27c0-9 6-15 17-16-1 11-7 17-16 17" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28l9-9" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="29.5" cy="10.5" r="2.4" fill="#F5D66D"/></svg>
+        <span class="logo__text"><span class="logo__name">Glimpse Salon</span><span class="logo__by">by Shailja</span></span>
+      </a>
 
-      <ul class="nav__links" id="nav-links">
-        <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
-        <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
-        <li><a href="index.html#packages" data-i18n="nav.packages">Packages</a></li>
-        <li><a href="index.html#gallery" data-i18n="nav.gallery">Gallery</a></li>
-        <li><a href="feedback.html" data-i18n="nav.reviews">Reviews</a></li>
-        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        <li class="nav__mobile-cta"><a href="index.html#book" class="btn btn--solid" data-book data-i18n="cta.book">Book Appointment</a></li>
-      </ul>
+      <div class="nav__drawer" id="nav-links">
+        <ul class="nav__links">
+          <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="index.html#packages" data-i18n="nav.packages">Packages</a></li>
+          <li><a href="index.html#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+          <li><a href="feedback.html" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="index.html#visit" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <div class="nav__drawer-foot">
+          <a href="index.html#book" class="btn btn--solid btn--block" data-book data-i18n="cta.book">Book Appointment</a>
+          <a class="nav__drawer-phone" data-contact="phone" href="#"></a>
+        </div>
+      </div>
 
       <div class="nav__tools">
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.langLabel">
           <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <span class="lang-switch__sep" aria-hidden="true">|</span>
-          <button type="button" class="lang-switch__btn" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+          <button type="button" class="lang-switch__btn" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
         </div>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
 
-      <a href="index.html#book" class="btn btn--solid nav__cta" data-book data-msg-pos="below" data-i18n="cta.bookNow">Book Now</a>
+      <a href="index.html#book" class="btn btn--solid btn--small nav__cta" data-book data-magnetic data-msg-pos="below" data-i18n="cta.bookNow">Book Now</a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </nav>
   </header>
+  <div class="nav__scrim" id="nav-scrim" hidden></div>
 
   <main id="main" class="game-page">
     <section class="game section" aria-labelledby="game-title">
@@ -63,10 +78,10 @@
         <header class="game__head">
           <p class="eyebrow" data-i18n="game.eyebrow">Play &amp; Explore</p>
           <h1 id="game-title" class="display" data-i18n="game.title">Find your <em>style.</em></h1>
-          <p class="game__intro" data-i18n="game.intro">Two quick rounds, 220 points to win and three style rewards to unlock. No sign-up needed.</p>
+          <p class="game__intro" data-i18n="game.intro">Two quick rounds, 220 points to win and three demo-only badges to unlock. No sign-up needed.</p>
           <div class="game__strip" aria-hidden="true">
             <figure class="media"><img src="assets/images/gallery-2.jpg" data-remote="https://images.unsplash.com/photo-1759675905846-d9ec793714af?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=900" width="900" height="900" alt="" loading="lazy" decoding="async"></figure>
-            <figure class="media"><img src="assets/images/service-styling.jpg" data-remote="https://images.unsplash.com/photo-1753951494095-a9570d65dfe1?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+            <figure class="media"><img src="assets/images/package-revival.jpg" data-remote="https://images.unsplash.com/photo-1668885973738-d9f83d172912?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
             <figure class="media"><img src="assets/images/hero-3.jpg" data-remote="https://images.unsplash.com/photo-1769103638683-6391a4490ec6?auto=format&fit=crop&crop=faces,edges&q=72&w=2400&h=1400" width="2400" height="1400" alt="" loading="lazy" decoding="async"></figure>
             <figure class="media"><img src="assets/images/gallery-6.jpg" data-remote="https://images.unsplash.com/photo-1610889957733-ce9a7bde0da3?auto=format&fit=crop&crop=faces,edges&q=72&w=900&h=1125" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
           </div>
@@ -83,72 +98,67 @@
         <div class="game__stage" id="game-stage" aria-live="polite"></div>
 
         <aside class="rewards" aria-labelledby="rewards-title">
-          <h2 id="rewards-title" class="rewards__title" data-i18n="game.rewardsTitle">Your rewards</h2>
+          <div class="rewards__head"><h2 id="rewards-title" class="rewards__title" data-i18n="game.rewardsTitle">Your badges</h2><span class="demo-tag" data-i18n="game.demoTag">Demo only</span></div>
           <ol class="rewards__list" id="rewards-list">
-            <li class="reward" data-at="50"><span class="reward__pts">50</span><span class="reward__name" data-i18n="game.reward50">Style Star reward</span></li>
-            <li class="reward" data-at="100"><span class="reward__pts">100</span><span class="reward__name" data-i18n="game.reward100">Glimpse Glow reward</span></li>
-            <li class="reward" data-at="200"><span class="reward__pts">200</span><span class="reward__name" data-i18n="game.reward200">Premium Muse reward</span></li>
+            <li class="reward" data-at="50"><span class="reward__pts">50</span><span class="reward__name" data-i18n="game.reward50">Style Star badge</span></li>
+            <li class="reward" data-at="100"><span class="reward__pts">100</span><span class="reward__name" data-i18n="game.reward100">Glimpse Glow badge</span></li>
+            <li class="reward" data-at="200"><span class="reward__pts">200</span><span class="reward__name" data-i18n="game.reward200">Premium Muse badge</span></li>
           </ol>
-          <p class="rewards__disclaimer" data-i18n="game.disclaimer">Game rewards are badges for fun and bragging rights. For this season's salon offer, just ask us at your visit.</p>
+          <p class="rewards__disclaimer" data-i18n="game.disclaimer"><strong>Demo only:</strong> these rewards are just for fun inside this game. They are not vouchers or discounts and cannot be redeemed at the salon.</p>
         </aside>
       </div>
     </section>
   </main>
 
-  <!-- ============ CONTACT & FOOTER ============ -->
+  <!-- ============ CTA BAND + FOOTER ============ -->
   <footer class="footer" id="contact" aria-labelledby="contact-title">
     <div class="container">
-
-      <div class="footer__cta">
-        <div>
-          <p class="eyebrow" data-i18n="footer.eyebrow">Visit us in Jhansi</p>
-          <h2 id="contact-title" class="footer__title" data-i18n="footer.title">Ready for your<br><em>glimpse?</em></h2>
+      <div class="cta-band reveal">
+        <svg class="leaf-deco cta-band__leaf cta-band__leaf--l" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 155C58 110 60 60 64 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M61 120c-22-4-38-20-40-40 22 2 37 18 40 40zM62 92c20-6 33-22 34-42-20 4-33 20-34 42zM62 62c-17-6-27-20-27-36 17 4 27 18 27 36zM63 38c14-6 22-17 22-30-14 4-22 15-22 30z" fill="currentColor" opacity=".9"/></svg>
+        <svg class="leaf-deco cta-band__leaf cta-band__leaf--r" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 155C58 110 60 60 64 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M61 120c-22-4-38-20-40-40 22 2 37 18 40 40zM62 92c20-6 33-22 34-42-20 4-33 20-34 42zM62 62c-17-6-27-20-27-36 17 4 27 18 27 36zM63 38c14-6 22-17 22-30-14 4-22 15-22 30z" fill="currentColor" opacity=".9"/></svg>
+        <div class="cta-band__text">
+          <h2 id="contact-title" class="cta-band__title" data-i18n="footer.title">Ready for a <span class="accent">fresh look?</span></h2>
+          <p data-i18n="footer.text">Send us your preferred date and time. We'll reply on WhatsApp to confirm a slot.</p>
         </div>
-        <div class="footer__actions">
-          <a href="index.html#book" class="btn btn--solid" data-book data-i18n="cta.book">Book Appointment</a>
-          <a href="#" class="btn btn--outline-light" data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor"/></svg> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
+        <div class="cta-band__actions">
+          <a href="index.html#book" class="btn btn--coral" data-book data-magnetic data-i18n="cta.book">Book Appointment</a>
+          <a href="#" class="btn btn--ghost-light" data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor"/></svg> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
         </div>
       </div>
 
       <div class="footer__grid">
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.address">Address</span>
-          <p data-contact="address">Elite Crossing, Jhokan Bagh<br>Jhansi, Uttar Pradesh</p>
-          <a class="contact-card__link" data-contact="maps" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.directions">Get directions</span> &rarr;</a>
-        </div>
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.call">Call</span>
-          <p><a class="contact-card__big" data-contact="phone" href="#"></a></p>
-          <a class="contact-card__link" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.waUs">WhatsApp us</span> &rarr;</a>
-        </div>
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.hours">Hours</span>
-          <p data-i18n="footer.hoursValue">By appointment</p>
-          <p class="contact-card__muted" data-i18n="footer.hoursNote">Call or WhatsApp us to choose a time.</p>
-        </div>
-        <div class="contact-card">
-          <span class="contact-card__label" data-i18n="footer.follow">Follow</span>
+        <div class="footer__brand">
+          <a href="index.html#top" class="logo logo--footer" aria-label="Glimpse Salon by Shailja, home" data-i18n-attr="aria-label:nav.home"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="var(--logo-bg)"/><path d="M12 27c0-9 6-15 17-16-1 11-7 17-16 17" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28l9-9" fill="none" stroke="var(--logo-fg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="29.5" cy="10.5" r="2.4" fill="#F5D66D"/></svg><span class="logo__text"><span class="logo__name">Glimpse Salon</span><span class="logo__by">by Shailja</span></span></a>
+          <p data-i18n="footer.about">Hair, beauty and grooming for women and men in Jhansi.</p>
           <a class="social" href="https://www.instagram.com/glimpsesalon_by_shailja/reels/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a>
         </div>
+        <div class="footer__col">
+          <h3 class="footer__head" data-i18n="footer.visit">Visit</h3>
+          <p data-contact="address">Elite Crossing, Jhokan Bagh<br>Jhansi, Uttar Pradesh</p>
+          <a class="footer__link" data-contact="maps" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.directions">Get directions</span> <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__head" data-i18n="footer.call">Call or WhatsApp</h3>
+          <p><a class="footer__phone" data-contact="phone" href="#"></a></p>
+          <p class="footer__muted" data-i18n="footer.hoursNote">Appointments by request. Message us to check today's timings.</p>
+        </div>
+        <nav class="footer__col" aria-label="Footer" data-i18n-attr="aria-label:footer.navLabel">
+          <h3 class="footer__head" data-i18n="footer.explore">Explore</h3>
+          <ul class="footer__nav">
+            <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="index.html#packages" data-i18n="nav.packages">Packages</a></li>
+            <li><a href="index.html#gallery" data-i18n="nav.gallery">Gallery</a></li>
+            <li><a href="feedback.html" data-i18n="nav.reviews">Reviews</a></li>
+            <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="style-game.html" data-i18n="nav.game">Style Game</a></li>
+          </ul>
+        </nav>
       </div>
 
-      <nav class="footer__nav" aria-label="Footer" data-i18n-attr="aria-label:footer.navLabel">
-        <a href="index.html#about" data-i18n="nav.about">About</a>
-        <a href="index.html#services" data-i18n="nav.services">Services</a>
-        <a href="index.html#packages" data-i18n="nav.packages">Packages</a>
-        <a href="index.html#wedding" data-i18n="nav.weddings">Weddings</a>
-        <a href="index.html#gallery" data-i18n="nav.gallery">Gallery</a>
-        <a href="blog.html" data-i18n="nav.blog">Blog</a>
-        <a href="feedback.html" data-i18n="nav.reviews">Reviews</a>
-        <a href="style-game.html" data-i18n="nav.game">Style Game</a>
-        <a href="index.html#book" data-i18n="nav.book">Book</a>
-      </nav>
-
-      <p class="footer__giant" aria-hidden="true">GLIMPSE</p>
-
+      <p class="footer__giant" aria-hidden="true">glimpse<span>.</span></p>
       <div class="footer__bottom">
-        <p>&copy; 2026 Glimpse Salon by Shailja &middot; Jhansi</p>
-        <p data-i18n="footer.tagline">Hair studio in Jhansi &middot; Cuts, colour, styling, treatments and weddings</p>
+        <p>&copy; 2026 Glimpse Salon by Shailja &middot; <span data-i18n="hero.city">Jhansi</span></p>
+        <p data-i18n="footer.photoNote">Photos on this website are licensed stock images used for illustration.</p>
       </div>
     </div>
   </footer>
@@ -158,17 +168,45 @@
     <a href="index.html#book" class="btn btn--solid btn--block" data-book data-i18n="cta.book">Book Appointment</a>
   </div>
 
-  <!-- Floating controls: background music + Easy Access -->
   <div class="dock">
-    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" data-src="assets/audio/salon-ambience.mp3">
-      <span class="music-toggle__icon" aria-hidden="true">&#9835;</span>
-      <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="music-toggle__text">Play Music</span>
-    </button>
+    <div class="music" id="music">
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" data-base="assets/audio/" data-src="assets/audio/salon-ambience.mp3">
+        <span class="music-toggle__icon" aria-hidden="true">&#9835;</span>
+        <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-toggle__text">Play Music</span>
+      </button>
+      <button class="music-more" id="music-more" type="button" aria-expanded="false" aria-controls="music-panel" aria-label="Choose a track and volume" data-i18n-attr="aria-label:music.more">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
     <button class="ea-toggle" id="ea-toggle" type="button" aria-expanded="false" aria-controls="ea-panel">
       <span class="ea-toggle__icon" aria-hidden="true">Aa</span>
       <span class="ea-toggle__text" data-i18n="ea.title">Easy Access</span>
     </button>
+  </div>
+
+  <div class="music-panel" id="music-panel" role="dialog" aria-modal="false" aria-labelledby="music-title" hidden>
+    <div class="music-panel__head">
+      <h2 id="music-title" data-i18n="music.title">Salon music</h2>
+      <button type="button" class="ea-close" id="music-close" aria-label="Close music player" data-i18n-attr="aria-label:music.close"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="music-now">
+      <span class="music-now__art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p class="music-now__text"><span class="music-now__label" data-i18n="music.selected">Selected track</span>
+        <strong id="music-track-name" aria-live="polite"></strong><span id="music-track-artist"></span></p>
+    </div>
+    <div class="music-controls">
+      <button type="button" class="music-ctrl" id="music-prev" aria-label="Previous track" data-i18n-attr="aria-label:music.prev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 6v12M18 6l-8 6 8 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      <button type="button" class="music-ctrl music-ctrl--play" id="music-play" aria-pressed="false"><span class="music-ctrl__play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="music-ctrl__pause" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="visually-hidden" id="music-play-label">Play</span></button>
+      <button type="button" class="music-ctrl" id="music-next" aria-label="Next track" data-i18n-attr="aria-label:music.next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 6v12M6 6l8 6-8 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    </div>
+    <ul class="music-list" id="music-list" aria-label="Tracks" data-i18n-attr="aria-label:music.tracks"></ul>
+    <div class="music-volume">
+      <label for="music-volume" data-i18n="music.volume">Volume</label>
+      <input type="range" id="music-volume" min="0" max="100" step="1" value="32">
+      <output for="music-volume" id="music-volume-value">32%</output>
+    </div>
+    <p class="music-note" id="music-note" hidden></p>
   </div>
 
   <div class="ea-panel" id="ea-panel" role="dialog" aria-modal="false" aria-labelledby="ea-title" hidden>
@@ -176,13 +214,22 @@
       <h2 id="ea-title" data-i18n="ea.title">Easy Access</h2>
       <button type="button" class="ea-close" id="ea-close" aria-label="Close Easy Access" data-i18n-attr="aria-label:ea.close"><span aria-hidden="true">&times;</span></button>
     </div>
-    <div class="ea-options">
-      <label class="ea-switch"><span data-i18n="ea.largeText">Larger text</span><input type="checkbox" role="switch" data-ea="large-text"></label>
-      <label class="ea-switch"><span data-i18n="ea.contrast">Higher contrast</span><input type="checkbox" role="switch" data-ea="contrast"></label>
-      <label class="ea-switch"><span data-i18n="ea.largeButtons">Larger buttons</span><input type="checkbox" role="switch" data-ea="large-buttons"></label>
+    <div class="ea-font" role="group" aria-labelledby="ea-font-label">
+      <span id="ea-font-label" data-i18n="ea.textSize">Text size</span>
+      <div class="ea-font__ctrl">
+        <button type="button" class="ea-font__btn" id="ea-font-down" aria-label="Decrease text size" data-i18n-attr="aria-label:ea.fontDown">A&minus;</button>
+        <output class="ea-font__value" id="ea-font-value" aria-live="polite">100%</output>
+        <button type="button" class="ea-font__btn" id="ea-font-up" aria-label="Increase text size" data-i18n-attr="aria-label:ea.fontUp">A+</button>
+      </div>
     </div>
-    <div class="ea-help">
-      <h3 data-i18n="ea.howTo">How to book</h3>
+    <div class="ea-options">
+      <label class="ea-switch"><span data-i18n="ea.contrast">High contrast</span><input type="checkbox" role="switch" data-ea="contrast"></label>
+      <label class="ea-switch"><span data-i18n="ea.readable">Readable font</span><input type="checkbox" role="switch" data-ea="readable"></label>
+      <label class="ea-switch"><span data-i18n="ea.links">Highlight links</span><input type="checkbox" role="switch" data-ea="links"></label>
+      <label class="ea-switch"><span data-i18n="ea.pause">Pause animations</span><input type="checkbox" role="switch" data-ea="pause"></label>
+    </div>
+    <details class="ea-help">
+      <summary data-i18n="ea.howTo">How to book</summary>
       <ol>
         <li data-i18n="ea.step1">Press any <strong>Book Appointment</strong> button.</li>
         <li data-i18n="ea.step2">Type your name and phone number.</li>
@@ -190,29 +237,31 @@
         <li data-i18n="ea.step4">Choose one package, or tick one or more services.</li>
         <li data-i18n="ea.step5">Press <strong>Send Request</strong>, then <strong>Send on WhatsApp</strong>.</li>
       </ol>
-    </div>
-    <button type="button" class="btn btn--ghost btn--small" id="ea-reset" data-i18n="ea.reset">Reset settings</button>
+    </details>
+    <button type="button" class="btn btn--outline btn--small btn--block" id="ea-reset" data-i18n="ea.reset">Reset all settings</button>
   </div>
 
-  <!-- Rose-gold scissors cursor (desktop mouse only; JS switches it on) -->
+  <!-- Scissors cursor (desktop mouse only; script.js switches it on) -->
+  <div class="cursor-trail" id="cursor-trail" aria-hidden="true"></div>
   <div class="scissors" id="scissors" aria-hidden="true">
-    <svg viewBox="0 0 40 40" width="32" height="32">
+    <span class="scissors__ring"></span>
+    <svg viewBox="0 0 40 40" width="34" height="34">
       <defs>
-        <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#E8B9A6"/>
-          <stop offset=".5" stop-color="#B76E79"/>
-          <stop offset="1" stop-color="#D4A08A"/>
+        <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F5D66D"/>
+          <stop offset=".55" stop-color="#08704F"/>
+          <stop offset="1" stop-color="#087E83"/>
         </linearGradient>
       </defs>
       <g class="blade blade--top">
-        <circle cx="9" cy="11" r="5" fill="none" stroke="url(#roseGold)" stroke-width="1.8"/>
-        <path d="M13 13 L35 24.5" stroke="url(#roseGold)" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="9" cy="11" r="5" fill="none" stroke="url(#bladeGrad)" stroke-width="2"/>
+        <path d="M13 13 L35 24.5" stroke="url(#bladeGrad)" stroke-width="2.3" stroke-linecap="round"/>
       </g>
       <g class="blade blade--bottom">
-        <circle cx="9" cy="29" r="5" fill="none" stroke="url(#roseGold)" stroke-width="1.8"/>
-        <path d="M13 27 L35 15.5" stroke="url(#roseGold)" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="9" cy="29" r="5" fill="none" stroke="url(#bladeGrad)" stroke-width="2"/>
+        <path d="M13 27 L35 15.5" stroke="url(#bladeGrad)" stroke-width="2.3" stroke-linecap="round"/>
       </g>
-      <circle cx="26.4" cy="20" r="1.5" fill="#B76E79"/>
+      <circle cx="26.4" cy="20" r="1.6" fill="#FF8B75"/>
     </svg>
   </div>
 

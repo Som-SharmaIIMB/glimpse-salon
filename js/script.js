@@ -23,10 +23,18 @@ const PACKAGES = {
   wedding:   { key: "pkg.wedding.title",   en: "The Wedding Experience",   price: "₹4,999" },
 };
 const SERVICES = {
-  haircut: { key: "svc.haircut.one", en: "Haircut" },
-  colour: { key: "svc.colour.one", en: "Hair Colour" },
-  styling: { key: "svc.styling.one", en: "Hair Styling" },
-  treatment: { key: "svc.treatment.one", en: "Hair Treatment" },
+  cut:       { key: "svc.cut.title",       en: "Haircut & Styling" },
+  keratin:   { key: "svc.keratin.title",   en: "Hair Keratin" },
+  spa:       { key: "svc.spa.title",       en: "Hair Spa" },
+  bridal:    { key: "svc.bridal.title",    en: "HD Bridal Makeup" },
+  celebrity: { key: "svc.celebrity.title", en: "Celebrity Makeup" },
+  reception: { key: "svc.reception.title", en: "Reception Makeup" },
+  facial:    { key: "svc.facial.title",    en: "Facials & Skin Care" },
+  cleanup:   { key: "svc.cleanup.title",   en: "Clean Up" },
+  threading: { key: "svc.threading.title", en: "Threading" },
+  waxing:    { key: "svc.waxing.title",    en: "Waxing" },
+  manicure:  { key: "svc.manicure.title",  en: "Manicure" },
+  pedicure:  { key: "svc.pedicure.title",  en: "Pedicure" },
 };
 
 const I18N = window.GlimpseI18n;
@@ -44,14 +52,21 @@ document.addEventListener("DOMContentLoaded", () => {
   setupLanguage();
   setupTheme();
   loadImages();
+  setupEasyAccess();          // early: "pause animations" affects everything below
   setupNavigation();
+  setupProgress();
+  setupSplitText();
   setupHero();
   setupReveal();
+  setupParallax();
+  setupMagnetic();
+  setupServiceFilter();
+  setupLightbox();
   setupMobileCta();
   setupContact();
   setupBookingForm();
   setupPackageLinks();
-  setupEasyAccess();
+  setupServiceLinks();
   setupBookingCtas();
   setupFeedbackForm();
   setupMusic();
@@ -61,6 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+/* Animations run only if the system allows motion AND Easy Access hasn't paused them */
+function motionOK() {
+  return !prefersReducedMotion() && !document.documentElement.classList.contains("ea-pause");
 }
 function store(key, value) {
   try {
@@ -118,7 +137,7 @@ function setupTheme() {
     const dark = root.getAttribute("data-theme") === "dark";
     if (btn) btn.setAttribute("aria-label", t(dark ? "theme.toLight" : "theme.toDark"));
     if (btn) btn.setAttribute("aria-pressed", String(dark));
-    if (meta) meta.setAttribute("content", dark ? "#1C1615" : "#F6EDE5");
+    if (meta) meta.setAttribute("content", dark ? "#0C1D1A" : "#FFFDF9");
   };
   const apply = (theme, save) => {
     root.classList.add("theme-anim");            // smooth colour change
@@ -137,34 +156,65 @@ function setupTheme() {
 }
 
 /* ----------------------------------------------------------
-   4. Navigation: sticky style, hamburger, active link
+   4. Navigation: sticky style, slide-in drawer, active link
 ---------------------------------------------------------- */
 function setupNavigation() {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav__toggle");
-  const links = document.getElementById("nav-links");
-  if (!header || !toggle || !links) return;
+  const drawer = document.getElementById("nav-links");
+  const scrim = document.getElementById("nav-scrim");
+  if (!header || !toggle || !drawer) return;
 
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 20);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  const isDrawer = () => getComputedStyle(toggle).display !== "none";
   const setMenu = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", t(open ? "nav.close" : "nav.open"));
-    links.classList.toggle("is-open", open);
+    drawer.classList.toggle("is-open", open);
+    document.documentElement.classList.toggle("menu-open", open);
+    if (scrim) scrim.hidden = !open;
+    // Closed drawer links are hidden from keyboard and screen readers (CSS also hides them)
+    if (isDrawer()) drawer.toggleAttribute("inert", !open);
+    else drawer.removeAttribute("inert");
+    if (open) setTimeout(() => { const first = drawer.querySelector("a"); if (first) first.focus(); }, 60);
   };
   setMenu(false);
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-  links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  if (scrim) scrim.addEventListener("click", () => setMenu(false));
+  // Drawer links: close first, then scroll (a page locked by the open menu can't scroll)
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
+    if (!isDrawer()) return;
+    const hash = a.getAttribute("href");
+    const target = hash.startsWith("#") && hash.length > 1 ? document.querySelector(hash) : null;
+    if (target) e.preventDefault();
+    setMenu(false);
+    if (target) requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto" });
+      history.pushState(null, "", hash);
+    });
+  }));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && links.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+    // keep Tab inside the open drawer
+    if (e.key === "Tab" && drawer.classList.contains("is-open")) {
+      const items = [toggle, ...drawer.querySelectorAll("a, button")].filter((el) => el.offsetParent !== null);
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
-  window.addEventListener("resize", () => { if (window.innerWidth > 900) setMenu(false); });
-  document.addEventListener("glimpse:lang", () => setMenu(links.classList.contains("is-open")));
+  let wasDrawer = isDrawer();
+  window.addEventListener("resize", () => {
+    const now = isDrawer();
+    if (now !== wasDrawer) { wasDrawer = now; setMenu(false); }
+  });
+  document.addEventListener("glimpse:lang", () => toggle.setAttribute("aria-label", t(drawer.classList.contains("is-open") ? "nav.close" : "nav.open")));
 
   // Highlight the link of the section on screen (home page only)
-  const navLinks = [...links.querySelectorAll('a[href^="#"]:not(.btn)')];
+  const navLinks = [...drawer.querySelectorAll('.nav__links a[href^="#"]')];
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if (!sections.length || !("IntersectionObserver" in window)) return;
   const spy = new IntersectionObserver((entries) => {
@@ -176,83 +226,131 @@ function setupNavigation() {
   sections.forEach((s) => spy.observe(s));
 }
 
+/* Scroll progress bar at the very top */
+function setupProgress() {
+  const bar = document.getElementById("progress-bar");
+  if (!bar) return;
+  let ticking = false;
+  const paint = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  window.addEventListener("resize", paint);
+  paint();
+}
+
 /* ----------------------------------------------------------
-   5. Three-image hero
-   Desktop (mouse): the hero is split into three invisible
-   vertical zones (left, middle, right); moving the pointer
-   into a zone crossfades to that photo.
-   Touch / mobile: photos change gently every 6 seconds,
-   and the small indicators can be tapped.
+   5. Word-by-word headline reveal for [data-split] headings.
+   Each word is wrapped in a mask so it slides up into view.
+   Re-runs after a language switch (the text changes).
+---------------------------------------------------------- */
+function setupSplitText() {
+  const els = [...document.querySelectorAll("[data-split]")];
+  if (!els.length) return;
+  const split = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const parts = child.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((p) => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.append(document.createTextNode(" ")); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const inner = document.createElement("span"); inner.textContent = p; inner.style.setProperty("--wi", i++);
+            w.append(inner); frag.append(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== "BR" && !child.classList.contains("w")) {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add("split");
+  };
+  const show = (el) => el.classList.add("is-split-in");
+
+  if (!motionOK() || !("IntersectionObserver" in window)) {
+    document.documentElement.classList.add("no-split");
+    return;
+  }
+  els.forEach(split);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  els.forEach((el) => (el.closest(".hero") ? null : io.observe(el)));
+  // hero title animates as part of the hero entrance (see setupHero)
+
+  // Language switch replaced the text: split again and show at once
+  document.addEventListener("glimpse:lang", () => {
+    if (!motionOK()) return;
+    els.forEach((el) => { split(el); el.classList.add("is-split-in"); });
+  });
+}
+
+/* ----------------------------------------------------------
+   6. Hero: entrance, three photos in the arch frame.
+   Photos change every 5 s (paused on hover, focus, hidden
+   tab, reduced motion or Easy Access "pause animations").
+   The small dots and a swipe also change the photo.
 ---------------------------------------------------------- */
 function setupHero() {
   const hero = document.getElementById("hero");
   if (!hero) return;
+  const title = hero.querySelector("[data-split]");
+  requestAnimationFrame(() => setTimeout(() => {
+    hero.classList.add("is-in");
+    if (title) title.classList.add("is-split-in");
+  }, 60));
+
   const slides = [...hero.querySelectorAll(".hero__slide")];
   const dots = [...hero.querySelectorAll(".hero__dot")];
-  const zones = [...hero.querySelectorAll(".hero__zones span")];
-  let current = 0;
-  let timer = null;
+  if (slides.length < 2) return;
+  let current = 0, timer = null, paused = false;
 
   const show = (i) => {
-    if (i === current) return;
-    current = i;
-    slides.forEach((s, n) => {
-      s.classList.toggle("is-active", n === i);
-      s.setAttribute("aria-hidden", String(n !== i));
-    });
-    dots.forEach((d, n) => {
-      d.classList.toggle("is-active", n === i);
-      d.setAttribute("aria-pressed", String(n === i));
-    });
-    zones.forEach((z, n) => z.classList.toggle("is-active", n === i));
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => { s.classList.toggle("is-active", n === current); s.setAttribute("aria-hidden", String(n !== current)); });
+    dots.forEach((d, n) => { d.classList.toggle("is-active", n === current); d.setAttribute("aria-pressed", String(n === current)); });
   };
-
-  const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  if (hoverCapable) {
-    hero.classList.add("hero--zones");
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const rect = hero.getBoundingClientRect();
-      const zone = Math.min(2, Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * 3)));
-      show(zone);
-    });
-  }
-
-  // Auto-advance on touch devices only, and never with reduced motion
-  const startAuto = () => {
-    if (hoverCapable || prefersReducedMotion()) return;
-    stopAuto();
-    timer = setInterval(() => show((current + 1) % slides.length), 6000);
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (!motionOK() || paused || document.hidden) return;
+    timer = setInterval(() => show(current + 1), 5000);
   };
-  const stopAuto = () => { if (timer) clearInterval(timer); timer = null; };
-
-  dots.forEach((d) => d.addEventListener("click", () => {
-    show(Number(d.dataset.go));
-    startAuto();                      // restart the timer after a tap
-  }));
-  // Phones: swipe left/right on the photo to change it
+  dots.forEach((d) => d.addEventListener("click", () => { show(Number(d.dataset.go)); start(); }));
+  const visual = hero.querySelector(".hero__visual");
+  visual.addEventListener("mouseenter", () => { paused = true; stop(); });
+  visual.addEventListener("mouseleave", () => { paused = false; start(); });
+  visual.addEventListener("focusin", () => { paused = true; stop(); });
+  visual.addEventListener("focusout", () => { paused = false; start(); });
   let x0 = null, y0 = null;
-  hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  hero.addEventListener("touchend", (e) => {
+  visual.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  visual.addEventListener("touchend", (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     x0 = null;
-    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // ignore taps and vertical scrolls
-    show((current + (dx < 0 ? 1 : slides.length - 1)) % slides.length);
-    startAuto();
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    show(current + (dx < 0 ? 1 : -1));
+    start();
   }, { passive: true });
-  document.addEventListener("visibilitychange", () => (document.hidden ? stopAuto() : startAuto()));
-  startAuto();
-  zones.forEach((z, n) => z.classList.toggle("is-active", n === 0));
+  document.addEventListener("visibilitychange", start);
+  document.addEventListener("glimpse:motion", start);
+  start();
 }
 
 /* ----------------------------------------------------------
-   6. Fade-in reveal on scroll
+   Scroll reveal: cards, images and text fade / slide in.
+   [data-count] numbers count up when they appear.
 ---------------------------------------------------------- */
 function setupReveal() {
   const items = document.querySelectorAll(".reveal");
-  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+  if (!motionOK() || !("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-visible"));
     return;
   }
@@ -262,6 +360,148 @@ function setupReveal() {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   items.forEach((el) => io.observe(el));
+  // If animations get paused later, show everything still waiting
+  document.addEventListener("glimpse:motion", () => { if (!motionOK()) items.forEach((el) => el.classList.add("is-visible")); });
+}
+
+/* Gentle parallax for [data-parallax="speed"] (desktop and tablet) */
+function setupParallax() {
+  const els = [...document.querySelectorAll("[data-parallax]")];
+  if (!els.length) return;
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const on = motionOK() && window.innerWidth > 600;
+    const vh = window.innerHeight;
+    els.forEach((el) => {
+      if (!on) { el.style.transform = ""; return; }
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const offset = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.parallax);
+      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+    });
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  document.addEventListener("glimpse:motion", ask);
+  paint();
+}
+
+/* Magnetic buttons: they lean towards the mouse, then spring back */
+function setupMagnetic() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll("[data-magnetic]").forEach((el) => {
+    const target = () => el.closest(".book-wrap") || el;
+    el.addEventListener("mousemove", (e) => {
+      if (!motionOK()) return;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.28;
+      const y = (e.clientY - r.top - r.height / 2) * 0.38;
+      target().style.transition = "transform .15s ease-out";
+      target().style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      target().style.transition = "transform .6s cubic-bezier(.34, 1.56, .64, 1)";
+      target().style.transform = "";
+    });
+  });
+}
+
+/* Service filter tabs (All / Hair / Makeup / Skin / Nails / Threading & Waxing) */
+function setupServiceFilter() {
+  const buttons = [...document.querySelectorAll(".filter[data-filter]")];
+  const cards = [...document.querySelectorAll(".svc[data-cat]")];
+  const status = document.getElementById("filter-status");
+  if (!buttons.length) return;
+  let active = "all";
+  const announce = () => {
+    const n = cards.filter((c) => !c.classList.contains("is-filtered-out")).length;
+    if (status) status.textContent = t("svc.showing", { n });
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    active = b.dataset.filter;
+    buttons.forEach((x) => { x.classList.toggle("is-active", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    cards.forEach((c, i) => {
+      const show = active === "all" || c.dataset.cat === active;
+      c.classList.toggle("is-filtered-out", !show);
+      c.classList.add("is-visible");
+      if (show && motionOK()) { c.classList.remove("is-pop"); void c.offsetWidth; c.style.animationDelay = `${(i % 4) * 60}ms`; c.classList.add("is-pop"); }
+    });
+    announce();
+  }));
+  document.addEventListener("glimpse:lang", announce);
+}
+
+/* "Book" on a service card ticks that service in the booking form */
+function setupServiceLinks() {
+  const form = document.getElementById("booking-form");
+  if (!form) return;
+  document.querySelectorAll("[data-service]").forEach((a) => a.addEventListener("click", () => {
+    if (form._selectService) form._selectService(a.dataset.service);
+  }));
+}
+
+/* Gallery lightbox: arrows, Escape, focus kept inside, focus returned */
+function setupLightbox() {
+  const box = document.getElementById("lightbox");
+  const items = [...document.querySelectorAll("[data-lightbox]")];
+  if (!box || !items.length) return;
+  const imgEl = document.getElementById("lb-img");
+  const cap = document.getElementById("lb-cap");
+  const count = document.getElementById("lb-count");
+  const closeBtn = document.getElementById("lb-close");
+  let index = 0, opener = null;
+
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const item = items[index];
+    const thumb = item.querySelector("img");
+    imgEl.style.animation = "none"; void imgEl.offsetWidth; imgEl.style.animation = "";
+    imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = item.dataset.remote; };
+    imgEl.src = item.dataset.full;
+    imgEl.alt = thumb ? thumb.alt : "";
+    cap.textContent = thumb ? thumb.alt : "";
+    count.textContent = `${index + 1} / ${items.length}`;
+  };
+  const open = (i) => {
+    opener = document.activeElement;
+    show(i);
+    box.hidden = false;
+    box.classList.add("is-open");
+    document.documentElement.classList.add("menu-open");
+    closeBtn.focus();
+  };
+  const close = () => {
+    box.hidden = true;
+    box.classList.remove("is-open");
+    document.documentElement.classList.remove("menu-open");
+    if (opener) opener.focus();
+  };
+  items.forEach((b, i) => b.addEventListener("click", () => open(i)));
+  closeBtn.addEventListener("click", close);
+  document.getElementById("lb-prev").addEventListener("click", () => show(index - 1));
+  document.getElementById("lb-next").addEventListener("click", () => show(index + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") show(index + 1);
+    else if (e.key === "ArrowLeft") show(index - 1);
+    else if (e.key === "Tab") {
+      const f = [...box.querySelectorAll("button")];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
 
 /* ----------------------------------------------------------
@@ -336,6 +576,19 @@ function setupBookingForm() {
     syncMode();
     const r = form.querySelector(`input[name="package"][value="${value}"]`);
     if (r) r.checked = true;
+  };
+  form._selectService = (value) => {
+    if (mode() !== "services") {
+      form.querySelector('input[name="mode"][value="services"]').checked = true;
+      syncMode();
+    }
+    const box = form.querySelector(`input[name="services"][value="${value}"]`);
+    if (box) {
+      box.checked = true;
+      hideError("services"); updateAlert();
+      const wrap = box.closest(".choices");
+      wrap.classList.remove("is-highlight"); void wrap.offsetWidth; wrap.classList.add("is-highlight");
+    }
   };
   syncMode();
 
@@ -517,47 +770,68 @@ function setupPackageLinks() {
 
 /* ----------------------------------------------------------
    11. Easy Access panel (settings remembered per browser)
+   Text size (5 steps), high contrast, readable font,
+   highlight links, pause animations, reset.
+   The <head> script applies saved settings before paint.
 ---------------------------------------------------------- */
 function setupEasyAccess() {
   const toggle = document.getElementById("ea-toggle");
   const panel = document.getElementById("ea-panel");
+  const root = document.documentElement;
   if (!toggle || !panel) return;
   const close = document.getElementById("ea-close");
   const reset = document.getElementById("ea-reset");
+  const down = document.getElementById("ea-font-down");
+  const up = document.getElementById("ea-font-up");
+  const value = document.getElementById("ea-font-value");
   const boxes = [...panel.querySelectorAll("input[data-ea]")];
-  const root = document.documentElement;
   const KEY = "glimpse-easy-access";
+  const STEPS = { "-1": 92, 0: 100, 1: 110, 2: 120, 3: 130 };
 
-  let saved = [];
-  try { saved = JSON.parse(store(KEY)) || []; } catch (e) { saved = []; }
-  boxes.forEach((box) => {
-    box.checked = saved.includes(box.dataset.ea);
-    root.classList.toggle(`ea-${box.dataset.ea}`, box.checked);
-  });
-  const save = () => store(KEY, JSON.stringify(boxes.filter((b) => b.checked).map((b) => b.dataset.ea)));
-  boxes.forEach((box) => box.addEventListener("change", () => { root.classList.toggle(`ea-${box.dataset.ea}`, box.checked); save(); }));
+  let state = { font: 0, flags: [] };
+  try {
+    const saved = JSON.parse(store(KEY));
+    if (saved && !Array.isArray(saved)) state = { font: Number(saved.font) || 0, flags: saved.flags || [] };
+  } catch (e) { /* ignore */ }
 
-  const label = () => toggle.setAttribute("aria-label", t("ea.toggle"));
-  label();
-  document.addEventListener("glimpse:lang", label);
+  const apply = () => {
+    if (state.font) root.setAttribute("data-font", state.font); else root.removeAttribute("data-font");
+    value.textContent = `${STEPS[state.font]}%`;
+    down.disabled = state.font <= -1;
+    up.disabled = state.font >= 3;
+    boxes.forEach((b) => {
+      b.checked = state.flags.includes(b.dataset.ea);
+      root.classList.toggle(`ea-${b.dataset.ea}`, b.checked);
+    });
+    store(KEY, JSON.stringify(state));
+    document.dispatchEvent(new CustomEvent("glimpse:motion"));
+  };
+  down.addEventListener("click", () => { state.font = Math.max(-1, state.font - 1); apply(); });
+  up.addEventListener("click", () => { state.font = Math.min(3, state.font + 1); apply(); });
+  boxes.forEach((b) => b.addEventListener("change", () => {
+    state.flags = boxes.filter((x) => x.checked).map((x) => x.dataset.ea);
+    apply();
+  }));
+  reset.addEventListener("click", () => { state = { font: 0, flags: [] }; apply(); });
+  apply();
+
+  const paintLabel = () => toggle.setAttribute("aria-label", t("ea.toggle"));
+  paintLabel();
+  document.addEventListener("glimpse:lang", paintLabel);
 
   const setOpen = (open) => {
     panel.hidden = !open;
     panel.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    if (open) boxes[0].focus();
+    if (open) up.disabled ? down.focus() : up.focus();
   };
-  // stopPropagation keeps these clicks away from the "click outside" handler below,
+  // stopPropagation keeps these clicks away from the "click outside" handler,
   // so the × button and the toggle always do exactly one thing
   toggle.addEventListener("click", (e) => { e.stopPropagation(); setOpen(panel.hidden); });
   close.addEventListener("click", (e) => { e.stopPropagation(); setOpen(false); toggle.focus(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
   document.addEventListener("click", (e) => {
     if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
-  });
-  reset.addEventListener("click", () => {
-    boxes.forEach((b) => { b.checked = false; root.classList.remove(`ea-${b.dataset.ea}`); });
-    save();
   });
 }
 
@@ -602,69 +876,113 @@ function setupBookingCtas() {
 }
 
 /* ----------------------------------------------------------
-   13. Rose-gold scissors cursor
-   Desktop mouse only. Off on touch and with reduced motion.
-   pointer-events: none, so it never blocks clicks or text
-   selection. Form fields keep the normal text cursor.
+   13. Scissors cursor with a colourful trail
+   Desktop mouse only. Off on touch, with reduced motion and
+   with "pause animations". pointer-events: none, so it never
+   blocks clicks or text selection; text fields keep the
+   normal I-beam. States: hover (snipping), photo (ring),
+   click (cut line + sparkles).
 ---------------------------------------------------------- */
 function setupScissorsCursor() {
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const el = document.getElementById("scissors");
-  if (!fine || prefersReducedMotion() || !el) return;
-
+  const trailBox = document.getElementById("cursor-trail");
+  if (!fine || !el) return;
   const root = document.documentElement;
-  root.classList.add("has-scissors");
-  // Text fields keep the normal I-beam (and the scissors hide there).
-  // Everything else, including checkboxes, switches and selects, shows only the scissors.
-  const FIELDS = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]), textarea, [contenteditable='true']";
-  const CLICKABLE = "a, button, label, select, summary, input[type=checkbox], input[type=radio], [role='button'], .choice, .card-flip, .star, .ea-switch";
+  const FIELDS = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]), textarea, select, [contenteditable='true']";
+  const CLICKABLE = "a, button, label, summary, input[type=checkbox], input[type=radio], [role='button'], .choice, .card-flip, .star, .ea-switch";
+  const MEDIA = ".gal__btn, .svc__media, .pkg__media, .hero__frame, .about__media, .strip";
+  const COLORS = ["#08704F", "#087E83", "#F5D66D", "#FF8B75"];
+  const DOTS = 10;
+  const dots = [];
+  for (let i = 0; i < DOTS; i++) {
+    const d = document.createElement("i");
+    d.style.setProperty("--c", COLORS[i % COLORS.length]);
+    trailBox.append(d);
+    dots.push({ el: d, x: -100, y: -100 });
+  }
 
-  let tx = -100, ty = -100, x = -100, y = -100, tilt = 0, idle;
+  let enabled = false, raf = 0;
+  let tx = -100, ty = -100, x = -100, y = -100, tilt = 0, idle, lastX = 0, lastY = 0;
+  const enable = (on) => {
+    enabled = on;
+    root.classList.toggle("has-scissors", on);
+    if (on && !raf) raf = requestAnimationFrame(tick);
+    if (!on) { cancelAnimationFrame(raf); raf = 0; }
+  };
 
   document.addEventListener("mousemove", (e) => {
     tx = e.clientX; ty = e.clientY;
+    if (!enabled) return;
     const inField = e.target.closest(FIELDS);
     el.classList.toggle("is-on", !inField);
-    el.classList.toggle("is-hover", !inField && !!e.target.closest(CLICKABLE));
-    el.classList.add("is-moving");
+    trailBox.style.opacity = inField ? "0" : "1";
+    el.classList.toggle("is-media", !inField && !!e.target.closest(MEDIA));
+    el.classList.toggle("is-hover", !inField && !e.target.closest(MEDIA) && !!e.target.closest(CLICKABLE));
     clearTimeout(idle);
+    el.classList.add("is-moving");
     idle = setTimeout(() => el.classList.remove("is-moving"), 160);
   });
-  document.addEventListener("mouseleave", () => el.classList.remove("is-on"));
+  document.addEventListener("mouseleave", () => { el.classList.remove("is-on"); trailBox.style.opacity = "0"; });
   document.addEventListener("mousedown", (e) => {
-    if (e.target.closest(FIELDS)) return;
+    if (!enabled || e.target.closest(FIELDS)) return;
     el.classList.add("is-snip");
     sparkle(e.clientX, e.clientY);
+    snipLine(e.clientX, e.clientY);
   });
   document.addEventListener("mouseup", () => el.classList.remove("is-snip"));
 
-  const tick = () => {
+  function tick() {
     const dx = tx - x;
-    x += dx * 0.3;
-    y += (ty - y) * 0.3;
-    tilt += (Math.max(-12, Math.min(12, dx * 0.6)) - tilt) * 0.15;   // gentle lean while moving
+    x += dx * 0.32;
+    y += (ty - y) * 0.32;
+    tilt += (Math.max(-18, Math.min(18, dx * 0.7)) - tilt) * 0.16;   // cut-like lean while moving
     el.style.transform = `translate3d(${x - 4}px, ${y - 6}px, 0) rotate(${-40 + tilt}deg)`;
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+    // trail: each dot follows the one before it
+    let px = x, py = y;
+    const speed = Math.min(1, Math.hypot(tx - lastX, ty - lastY) / 18);
+    lastX = tx; lastY = ty;
+    dots.forEach((d, i) => {
+      d.x += (px - d.x) * 0.42;
+      d.y += (py - d.y) * 0.42;
+      const s = 1 - i / DOTS;
+      d.el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0) scale(${(s * 1.1).toFixed(2)})`;
+      d.el.style.opacity = (s * 0.65 * speed + (el.classList.contains("is-moving") ? 0.12 * s : 0)).toFixed(2);
+      px = d.x; py = d.y;
+    });
+    raf = requestAnimationFrame(tick);
+  }
 
-  // Tiny sparkle on click: 6 dots that drift out and fade
   function sparkle(cx, cy) {
     const burst = document.createElement("span");
     burst.className = "sparkle";
     burst.style.left = `${cx}px`;
     burst.style.top = `${cy}px`;
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 8; i++) {
       const p = document.createElement("i");
-      const a = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
-      const d = 14 + Math.random() * 10;
-      p.style.setProperty("--dx", `${Math.cos(a) * d}px`);
-      p.style.setProperty("--dy", `${Math.sin(a) * d}px`);
+      const a = (Math.PI * 2 * i) / 8 + Math.random() * 0.5;
+      const dd = 16 + Math.random() * 14;
+      p.style.setProperty("--dx", `${Math.cos(a) * dd}px`);
+      p.style.setProperty("--dy", `${Math.sin(a) * dd}px`);
+      p.style.setProperty("--c", COLORS[i % COLORS.length]);
       burst.append(p);
     }
     document.body.append(burst);
     setTimeout(() => burst.remove(), 650);
   }
+  function snipLine(cx, cy) {
+    const line = document.createElement("span");
+    line.className = "snip-line";
+    line.style.left = `${cx}px`; line.style.top = `${cy}px`;
+    line.style.width = "60px";
+    line.style.rotate = `${-20 + Math.random() * 40}deg`;
+    document.body.append(line);
+    setTimeout(() => line.remove(), 600);
+  }
+
+  const check = () => enable(motionOK());
+  check();
+  document.addEventListener("glimpse:motion", check);
 }
 
 /* ----------------------------------------------------------
@@ -801,32 +1119,66 @@ function setupFeedbackForm() {
 }
 
 /* ----------------------------------------------------------
-   15. Background music (off by default)
-   - Starts only when the visitor presses Play Music.
-   - Volume fades in and out smoothly (Web Audio gain when
-     served over http/https; volume ramp when opened as a file).
-   - Between pages: the position is remembered for this tab.
-     If the browser allows it, music continues on the next
-     page; if it blocks playback without a click, the button
-     simply shows "Play Music" again and resumes from there.
+   15. Background music player (off by default)
+   - Three salon tracks; one <audio> element, so only one
+     track can ever play at a time.
+   - Never starts by itself: only after a visitor presses Play.
+   - Play / pause fade in and out (Web Audio gain over
+     http/https; volume ramp when opened as a file).
+   - Switching track fades the current one out first.
+   - Volume, chosen track and (for this tab only) position
+     are remembered. If the visitor started music on one
+     page, it carries on on the next; a browser that blocks
+     that shows a gentle "tap to continue" hint instead.
+   - If a track file is missing, it is marked unavailable and
+     the original Glimpse ambience track is used instead.
+   To add or change tracks: edit MUSIC_TRACKS (files live in
+   assets/audio/) and assets/CREDITS.md.
 ---------------------------------------------------------- */
+const MUSIC_TRACKS = [
+  { file: "curling-my-hair.mp3",       title: "Curling My Hair",       artist: "BusinessStar" },
+  { file: "salon.mp3",                 title: "Salon",                 artist: "The_Mountain" },
+  { file: "our-beautiful-project.mp3", title: "Our Beautiful Project", artist: "Geoff Harvey" },
+];
+const MUSIC_FALLBACK = { file: "salon-ambience.mp3", title: "Glimpse Ambience", artist: "Original, CC0" };
+
 function setupMusic() {
   const btn = document.getElementById("music-toggle");
   if (!btn) return;
-  const KEY = "glimpse-music";
-  const TARGET = 0.32;            // gentle listening level
-  const FADE_IN = 1800, FADE_OUT = 900;
+  const base = btn.dataset.base || "assets/audio/";
+  const panel = document.getElementById("music-panel");
+  const more = document.getElementById("music-more");
+  const playBtn = document.getElementById("music-play");
+  const list = document.getElementById("music-list");
+  const vol = document.getElementById("music-volume");
+  const volOut = document.getElementById("music-volume-value");
+  const nameEl = document.getElementById("music-track-name");
+  const artistEl = document.getElementById("music-track-artist");
+  const note = document.getElementById("music-note");
+
+  const KEY = "glimpse-music";                 // this tab: { on, t, i }
+  const PREFS = "glimpse-music-prefs";         // remembered: { i, v }
+  const FADE_IN = 1600, FADE_OUT = 800, SWITCH_OUT = 650;
   const audio = new Audio();
-  audio.src = btn.dataset.src;
   audio.loop = true;
   audio.preload = "none";
 
+  let prefs = { i: 0, v: 0.32 };
+  try { prefs = Object.assign(prefs, JSON.parse(store(PREFS)) || {}); } catch (e) { /* ignore */ }
+  let index = Math.min(Math.max(0, Number(prefs.i) || 0), MUSIC_TRACKS.length - 1);
+  let volume = Math.min(1, Math.max(0, Number(prefs.v)));
+  if (Number.isNaN(volume)) volume = 0.32;
+  const missing = new Set();
+  let usingFallback = false;
+
   const AC = window.AudioContext || window.webkitAudioContext;
   let useGraph = !!AC && location.protocol.startsWith("http");
-  let ctx = null, gain = null, playing = false, ramp = null, stopTimer = null;
+  let ctx = null, gain = null, playing = false, ramp = null, stopTimer = null, switching = 0;
+  let wantPlay = false;                        // the visitor asked for music (Play pressed)
 
   const level = () => (gain ? gain.gain.value : audio.volume);
-  window.GlimpseMusic = { level, playing: () => playing, element: audio };   // handy for testing
+  const current = () => (usingFallback ? MUSIC_FALLBACK : MUSIC_TRACKS[index]);
+  window.GlimpseMusic = { level, playing: () => playing, element: audio, track: () => current().title, index: () => index, volume: () => volume };
 
   function graph() {
     if (!useGraph || ctx) return;
@@ -859,40 +1211,173 @@ function setupMusic() {
     ramp = requestAnimationFrame(step);
   }
 
+  function savePrefs() { store(PREFS, JSON.stringify({ i: index, v: volume })); }
+  function load() {
+    const src = base + current().file;
+    if (audio.getAttribute("src") !== src) { audio.src = src; }
+  }
+
+  /* ---------- drawing ---------- */
+  // Track buttons are built once and then only updated, so a click never loses its target
+  function renderList() {
+    if (!list.children.length) {
+      MUSIC_TRACKS.forEach((tr, i) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "music-track";
+        b.dataset.track = i;
+        const eq = document.createElement("span"); eq.className = "music-track__eq"; eq.setAttribute("aria-hidden", "true");
+        eq.innerHTML = "<i></i><i></i><i></i>";
+        const txt = document.createElement("span"); txt.className = "music-track__text";
+        const t1 = document.createElement("strong"); t1.textContent = tr.title;
+        txt.append(t1, document.createElement("small"));
+        b.append(eq, txt);
+        b.addEventListener("click", () => choose(i));
+        li.append(b);
+        list.append(li);
+      });
+    }
+    [...list.querySelectorAll(".music-track")].forEach((b, i) => {
+      const sel = i === index && !usingFallback;
+      b.classList.toggle("is-current", sel);
+      b.classList.toggle("is-missing", missing.has(i));
+      b.setAttribute("aria-pressed", String(sel));
+      b.querySelector("small").textContent = missing.has(i) ? t("music.notAdded") : MUSIC_TRACKS[i].artist;
+    });
+  }
   function paint(hint) {
     btn.classList.toggle("is-playing", playing);
     btn.setAttribute("aria-pressed", String(playing));
     btn.querySelector(".music-toggle__text").textContent = t(playing ? "music.pause" : "music.play");
-    btn.setAttribute("aria-label", t(playing ? "music.pauseLabel" : "music.playLabel"));
+    btn.setAttribute("aria-label", t(playing ? "music.pauseLabelTrack" : "music.playLabelTrack", { track: current().title }));
     btn.title = hint ? t(hint) : "";
     btn.dataset.state = playing ? "playing" : "paused";
+    if (panel) {
+      panel.classList.toggle("is-playing", playing);
+      playBtn.setAttribute("aria-pressed", String(playing));
+      document.getElementById("music-play-label").textContent = t(playing ? "music.pauseShort" : "music.playShort");
+      nameEl.textContent = current().title;
+      artistEl.textContent = current().artist;
+      vol.value = Math.round(volume * 100);
+      volOut.textContent = `${Math.round(volume * 100)}%`;
+      vol.style.setProperty("--fill", `${Math.round(volume * 100)}%`);
+      vol.setAttribute("aria-valuetext", `${Math.round(volume * 100)}%`);
+      renderList();
+      note.hidden = !usingFallback && !hint;
+      note.textContent = usingFallback ? t("music.fallbackNote") : (hint ? t(hint) : "");
+    }
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: current().title, artist: current().artist, album: "Glimpse Salon by Shailja" });
+        navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+      } catch (e) { /* ignore */ }
+    }
   }
 
+  /* ---------- playback ---------- */
   async function play(fromSaved) {
     graph();
+    load();
     if (ctx && ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { /* ignore */ } }
-    if (!gain) audio.volume = 0;
-    else gain.gain.value = 0;
+    if (!gain) audio.volume = 0; else gain.gain.value = 0;
     await audio.play();             // may reject if the browser blocks it
     playing = true;
     paint();
-    fadeTo(TARGET, fromSaved ? 1200 : FADE_IN);
+    fadeTo(volume, fromSaved ? 1200 : FADE_IN);
   }
   function pause() {
+    wantPlay = false;
     playing = false;
     paint();
     fadeTo(0, FADE_OUT, () => { if (!playing) audio.pause(); });
   }
+  // A missing file is handled by the "error" listener below; anything else (e.g. a browser block) shows a hint
+  const failed = () => { playing = false; if (!audio.error) paint("music.error"); };
+  const start = () => { wantPlay = true; return play(false).catch(failed); };
+  const toggle = () => (playing ? pause() : start());
 
-  btn.addEventListener("click", () => {
-    if (playing) { pause(); return; }
-    play(false).catch(() => { playing = false; paint("music.error"); });
+  // Switch track: fade the current one out, then start the new one
+  function choose(i) {
+    if (i === index && !usingFallback) { if (!playing) start(); return; }
+    index = (i + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+    usingFallback = false;
+    savePrefs();
+    const token = ++switching;
+    if (!playing) { audio.removeAttribute("src"); audio.load(); paint(); return; }
+    fadeTo(0, SWITCH_OUT, () => {
+      if (token !== switching) return;          // a newer choice won
+      audio.pause();
+      audio.currentTime = 0;
+      load();
+      play(false).catch(failed);
+    });
+    paint();
+  }
+
+  // A missing / broken file: mark it, then try the next track, or the original ambience
+  audio.addEventListener("error", () => {
+    if (!audio.getAttribute("src")) return;
+    if (usingFallback) { playing = false; paint("music.error"); btn.classList.add("is-error"); return; }
+    missing.add(index);
+    const wasPlaying = playing || wantPlay;
+    const next = MUSIC_TRACKS.findIndex((_, i) => !missing.has(i));
+    if (next >= 0) index = next; else usingFallback = true;
+    playing = false;
+    load();
+    paint(usingFallback ? null : "music.skipped");
+    if (wasPlaying) start();
   });
-  audio.addEventListener("error", () => { playing = false; paint("music.error"); btn.classList.add("is-error"); });
+
+  /* ---------- controls ---------- */
+  btn.addEventListener("click", toggle);
+  playBtn.addEventListener("click", toggle);
+  document.getElementById("music-prev").addEventListener("click", () => choose(index - 1));
+  document.getElementById("music-next").addEventListener("click", () => choose(index + 1));
+  vol.addEventListener("input", () => {
+    volume = Number(vol.value) / 100;
+    if (playing) {
+      if (gain) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(volume, ctx.currentTime, 0.05); }
+      else { cancelAnimationFrame(ramp); audio.volume = volume; }
+    }
+    volOut.textContent = `${vol.value}%`;
+    vol.style.setProperty("--fill", `${vol.value}%`);
+    vol.setAttribute("aria-valuetext", `${vol.value}%`);
+    savePrefs();
+  });
+
+  // Panel open / close (works like Easy Access: ×, Escape, click outside)
+  const eaPanel = document.getElementById("ea-panel");
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    panel.classList.toggle("is-open", open);
+    more.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (eaPanel && !eaPanel.hidden) document.getElementById("ea-close").click();
+      playBtn.focus();
+    }
+  };
+  more.addEventListener("click", (e) => { e.stopPropagation(); setOpen(panel.hidden); });
+  document.getElementById("music-close").addEventListener("click", (e) => { e.stopPropagation(); setOpen(false); more.focus(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); more.focus(); } });
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !more.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  const eaToggle = document.getElementById("ea-toggle");
+  if (eaToggle) eaToggle.addEventListener("click", () => { if (!panel.hidden) setOpen(false); });
+
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler("play", start);
+      navigator.mediaSession.setActionHandler("pause", pause);
+      navigator.mediaSession.setActionHandler("previoustrack", () => choose(index - 1));
+      navigator.mediaSession.setActionHandler("nexttrack", () => choose(index + 1));
+    } catch (e) { /* ignore */ }
+  }
 
   // Remember position for the next page in this tab
   const save = () => {
-    try { sessionStorage.setItem(KEY, JSON.stringify({ on: playing, t: audio.currentTime || 0 })); } catch (e) { /* ignore */ }
+    try { sessionStorage.setItem(KEY, JSON.stringify({ on: playing, t: audio.currentTime || 0, i: index, f: usingFallback })); } catch (e) { /* ignore */ }
   };
   window.addEventListener("pagehide", save);
   document.addEventListener("glimpse:navigate", save);
@@ -900,15 +1385,19 @@ function setupMusic() {
 
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { saved = null; }
+  if (saved && typeof saved.i === "number") { index = Math.min(saved.i, MUSIC_TRACKS.length - 1); usingFallback = !!saved.f; }
   paint();
   if (saved && saved.t) {
+    load();
     audio.preload = "auto";
     audio.addEventListener("loadedmetadata", () => {
       try { audio.currentTime = saved.t % (audio.duration || Infinity); } catch (e) { /* ignore */ }
     }, { once: true });
     audio.load();
   }
+  // Only continues music the visitor already started in this tab; never starts on a first visit
   if (saved && saved.on) {
+    wantPlay = true;
     play(true).catch(() => { playing = false; paint("music.resumeHint"); btn.classList.add("is-hint"); });
   }
 }
